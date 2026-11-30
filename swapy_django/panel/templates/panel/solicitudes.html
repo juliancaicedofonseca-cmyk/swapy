@@ -8,123 +8,182 @@ Solicitudes de entrega | Swapy
 
 {% block estilos %}
 <style>
-.solicitudes-page {
-    width: 100%;
+.solicitudes-page .section-header { margin-bottom: 18px; }
+
+/* ---- Contadores rápidos (filtran las tarjetas) ---- */
+.sol-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 16px;
 }
 
-.solicitudes-page .encabezado {
+.sol-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 14px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: #FFF;
+    color: var(--ink);
+    font-size: 12.5px;
+    font-weight: 600;
+}
+
+.sol-chip:hover { border-color: var(--slate); }
+
+.sol-chip b { font-weight: 800; color: var(--slate-dark); }
+
+.sol-chip.active { background: var(--ink); border-color: var(--ink); color: #FFF; }
+.sol-chip.active b { color: var(--marigold); }
+
+/* ---- Tarjetas ---- */
+.sol-list { display: flex; flex-direction: column; gap: 12px; }
+
+.sol-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-card);
+    padding: 18px 20px;
+}
+
+.sol-main {
+    display: grid;
+    grid-template-columns: minmax(200px, 1.1fr) minmax(280px, 2fr) minmax(180px, .9fr);
+    gap: 22px;
+    align-items: start;
+}
+
+.sol-product { display: flex; gap: 12px; align-items: flex-start; }
+
+.sol-thumb img { width: 100%; height: 100%; object-fit: contain; border-radius: inherit; }
+.sol-thumb {
+    width: 52px; height: 52px;
+    flex-shrink: 0;
+    border-radius: 12px;
+    background: var(--slate-soft);
+    color: var(--slate-dark);
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 18px;
+}
+
+.sol-id { font-size: 11.5px; color: var(--text-muted); margin: 0; }
+
+.sol-name {
+    margin: 3px 0 4px;
+    font-size: 14.5px;
+    font-weight: 700;
+    color: var(--ink);
+}
+
+.sol-people { font-size: 12px; color: var(--text-muted); margin: 0; overflow-wrap: anywhere; }
+
+/* Línea de progreso */
+.sol-steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    margin-bottom: 14px;
+}
+
+.sol-step { position: relative; font-size: 11.5px; color: var(--text-faint); }
+
+.sol-step::before {
+    content: "";
+    position: absolute;
+    top: 6px; left: 14px; right: 0;
+    height: 2px;
+    background: var(--line);
+}
+
+.sol-step:last-child::before { display: none; }
+
+.sol-step i {
+    position: relative;
+    display: block;
+    width: 13px; height: 13px;
+    border-radius: 50%;
+    border: 2px solid var(--line-strong);
+    background: #FFF;
+    margin-bottom: 7px;
+}
+
+.sol-step.done { color: var(--ink); font-weight: 700; }
+.sol-step.done i { background: var(--ink); border-color: var(--ink); }
+.sol-step.done::before { background: var(--ink); }
+
+.sol-step.current { color: var(--ink); font-weight: 700; }
+.sol-step.current i { background: var(--marigold); border-color: var(--ink); }
+
+.sol-alert { margin-bottom: 12px; }
+
+.sol-addr {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+}
+
+.sol-addr span { display: block; font-size: 11.5px; color: var(--text-muted); margin-bottom: 2px; }
+.sol-addr strong { font-size: 12.5px; color: var(--ink); overflow-wrap: anywhere; }
+.sol-addr small { display: block; font-size: 12px; color: var(--text-muted); margin-top: 2px; overflow-wrap: anywhere; }
+
+/* Confirmaciones */
+.sol-conf-title { font-size: 11.5px; color: var(--text-muted); margin: 0 0 6px; }
+
+.sol-conf-row {
     display: flex;
     justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 15px;
-    margin-bottom: 25px;
+    gap: 10px;
+    font-size: 12.5px;
+    color: var(--text);
+    margin-bottom: 5px;
 }
 
-.solicitudes-page .encabezado h1 {
-    margin: 0;
-    color: #173b35;
-    font-size: 25px;
-}
+.sol-ok { color: var(--leaf-dark); font-weight: 700; }
+.sol-pend { color: #C46A0C; font-weight: 700; }
 
-.solicitudes-page .encabezado p {
-    margin: 7px 0 0;
-    color: #71817d;
-    font-size: 14px;
-}
-
-.solicitudes-page .resumen {
-    background: #ffffff;
-    border: 1px solid #e5eeeb;
-    border-radius: 14px;
-    padding: 20px;
-    margin-bottom: 22px;
-    max-width: 260px;
-}
-
-.solicitudes-page .resumen span {
-    display: block;
-    color: #71817d;
-    font-size: 13px;
-}
-
-.solicitudes-page .resumen strong {
-    display: block;
-    margin-top: 8px;
-    color: #176b58;
-    font-size: 28px;
-}
-
-.solicitudes-page .tabla-contenedor {
-    background: #ffffff;
-    border: 1px solid #e5eeeb;
-    border-radius: 14px;
-    overflow-x: auto;
-}
-
-.solicitudes-page table {
+.sol-btn {
     width: 100%;
-    min-width: 1250px;
-    border-collapse: collapse;
-}
-
-.solicitudes-page th {
-    background: #f3f8f6;
-    color: #35534b;
-    font-size: 12px;
-    font-weight: 700;
-    text-align: left;
-    padding: 15px 13px;
-    white-space: nowrap;
-}
-
-.solicitudes-page td {
-    padding: 14px 13px;
-    border-top: 1px solid #edf1ef;
-    color: #40534d;
-    font-size: 13px;
-    vertical-align: top;
-}
-
-.solicitudes-page .dato-secundario {
-    display: block;
-    color: #899590;
-    font-size: 11px;
-    margin-top: 5px;
-}
-
-.solicitudes-page .estado {
-    display: inline-block;
-    padding: 5px 9px;
-    border-radius: 20px;
-    background: #edf5f1;
-    color: #26745c;
-    font-size: 11px;
-    font-weight: 700;
-    white-space: nowrap;
-}
-
-.solicitudes-page .confirmado {
-    color: #16845e;
+    margin-top: 10px;
+    padding: 9px 12px;
+    border-radius: 10px;
+    border: 1px solid var(--line-strong);
+    background: #FFF;
+    color: var(--ink);
+    font-size: 12.5px;
     font-weight: 700;
 }
 
-.solicitudes-page .pendiente {
-    color: #bd8123;
-    font-weight: 700;
+.sol-btn:hover { border-color: var(--slate); background: var(--slate-soft); }
+
+/* Detalle expandible */
+.sol-detail {
+    display: none;
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px dashed var(--line-strong);
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 14px 20px;
 }
 
-.solicitudes-page .vacio {
-    text-align: center;
-    padding: 45px 20px;
-    color: #81908a;
+.sol-card.open .sol-detail { display: grid; }
+
+.sol-detail span { display: block; font-size: 11.5px; color: var(--text-muted); margin-bottom: 2px; }
+.sol-detail strong { font-size: 13px; color: var(--ink); font-weight: 600; overflow-wrap: anywhere; }
+
+.sol-empty-filter { display: none; }
+
+@media (max-width: 1100px) {
+    .sol-main { grid-template-columns: 1fr 1fr; }
+    .sol-progress { grid-column: 1 / -1; order: 3; }
 }
 
-.solicitudes-page .vacio strong {
-    display: block;
-    color: #40534d;
-    margin-bottom: 8px;
-    font-size: 16px;
+@media (max-width: 640px) {
+    .sol-main { grid-template-columns: 1fr; }
+    .sol-addr { grid-template-columns: 1fr; }
 }
 </style>
 {% endblock %}
@@ -134,145 +193,210 @@ Solicitudes de entrega | Swapy
 
 <div class="solicitudes-page">
 
-    <div class="encabezado">
+    <div class="section-header">
         <div>
+            <span class="eyebrow">Intercambios</span>
             <h1>Solicitudes de entrega</h1>
-            <p>
-                Consulta las solicitudes de intercambio registradas en Swapy.
-            </p>
+            <p>Sigue cada intercambio desde que se solicita hasta que se entrega.</p>
         </div>
     </div>
 
-    <div class="resumen">
-        <span>Total de solicitudes registradas</span>
-        <strong>{{ total_solicitudes }}</strong>
+    {% if solicitudes_entrega %}
+
+    <div class="sol-chips" role="tablist" aria-label="Filtrar solicitudes">
+        <button type="button" class="sol-chip active" data-filtro="todas">Total <b>{{ total_solicitudes }}</b></button>
+        <button type="button" class="sol-chip" data-filtro="Pendiente">Pendientes <b data-count="Pendiente">0</b></button>
+        <button type="button" class="sol-chip" data-filtro="Aceptada">Aceptadas <b data-count="Aceptada">0</b></button>
+        <button type="button" class="sol-chip" data-filtro="En_ruta">En ruta <b data-count="En_ruta">0</b></button>
     </div>
 
-    <div class="tabla-contenedor">
+    <div class="sol-list">
 
-        {% if solicitudes_entrega %}
+        {% for solicitud in solicitudes_entrega %}
 
-        <table>
-            <thead>
-                <tr>
-                    <th>ID</th>
-                    <th>Producto</th>
-                    <th>Solicitante</th>
-                    <th>Propietario</th>
-                    <th>Estado</th>
-                    <th>Estado de entrega</th>
-                    <th>Dirección de recogida</th>
-                    <th>Dirección de entrega</th>
-                    <th>Confirmaciones</th>
-                    <th>Fecha de creación</th>
-                    <th>Fecha de entrega</th>
-                </tr>
-            </thead>
+        {% with ee=solicitud.estado_entrega|default:"Pendiente" %}
+        <article class="sol-card" data-estado="{{ ee }}">
 
-            <tbody>
+            <div class="sol-main">
 
-                {% for solicitud in solicitudes_entrega %}
+                <!-- Producto -->
+                <div class="sol-product">
+                    <div class="sol-thumb">{% if solicitud.imagen_producto and php_img_base %}<img src="{{ php_img_base }}{{ solicitud.imagen_producto }}" alt="" loading="lazy" onerror="this.replaceWith(document.createTextNode('{{ solicitud.nombre_producto|default:"?"|first|upper|escapejs }}'))">{% else %}{{ solicitud.nombre_producto|default:"?"|first|upper }}{% endif %}</div>
+                    <div>
+                        <p class="sol-id">#{{ solicitud.id_intercambio }} · {{ solicitud.creado_en|date:"d/m/Y H:i"|default:"Sin fecha" }}</p>
+                        <p class="sol-name">{{ solicitud.nombre_producto|default:"Sin producto" }}</p>
+                        <p class="sol-people">
+                            {{ solicitud.nombre_solicitante|default:"No disponible" }}
+                            →
+                            {{ solicitud.nombre_propietario|default:"No disponible" }}
+                        </p>
+                    </div>
+                </div>
 
-                <tr>
+                <!-- Progreso + direcciones -->
+                <div class="sol-progress">
 
-                    <td>
-                        #{{ solicitud.id_intercambio }}
-                    </td>
+                    {% if ee == "Fallida" or ee == "Cancelada" %}
+                        <div class="sol-alert">
+                            <span class="sw-pill bad"><span class="sw-dot bad"></span>Entrega {{ ee|lower }}</span>
+                        </div>
+                    {% else %}
+                        <div class="sol-steps">
+                            <div class="sol-step {% if ee == 'Pendiente' %}current{% else %}done{% endif %}"><i></i>Solicitada</div>
+                            <div class="sol-step {% if ee == 'Aceptada' %}current{% elif ee == 'En_ruta' or ee == 'Entregada' %}done{% endif %}"><i></i>Aceptada</div>
+                            <div class="sol-step {% if ee == 'En_ruta' %}current{% elif ee == 'Entregada' %}done{% endif %}"><i></i>En ruta</div>
+                            <div class="sol-step {% if ee == 'Entregada' %}done{% endif %}"><i></i>Entregada</div>
+                        </div>
+                    {% endif %}
 
-                    <td>
-                        <strong>
-                            {{ solicitud.nombre_producto|default:"Sin producto" }}
-                        </strong>
-                    </td>
-
-                    <td>
-                        {{ solicitud.nombre_solicitante|default:"No disponible" }}
-                        <span class="dato-secundario">
-                            {{ solicitud.correo_solicitante|default:"Sin correo" }}
-                        </span>
-                    </td>
-
-                    <td>
-                        {{ solicitud.nombre_propietario|default:"No disponible" }}
-                        <span class="dato-secundario">
-                            {{ solicitud.correo_propietario|default:"Sin correo" }}
-                        </span>
-                    </td>
-
-                    <td>
-                        <span class="estado">
-                            {{ solicitud.estado|default:"Sin estado" }}
-                        </span>
-                    </td>
-
-                    <td>
-                        <span class="estado">
-                            {{ solicitud.estado_entrega|default:"Sin asignar" }}
-                        </span>
-                    </td>
-
-                    <td>
-                        {{ solicitud.direccion_recogida|default:"No registrada" }}
-                    </td>
-
-                    <td>
-                        {{ solicitud.direccion|default:"No registrada" }}
-
-                        {% if solicitud.descripcion_lugar %}
-                        <span class="dato-secundario">
-                            {{ solicitud.descripcion_lugar }}
-                        </span>
-                        {% endif %}
-                    </td>
-
-                    <td>
+                    <div class="sol-addr">
                         <div>
-                            Solicitante:
-
-                            {% if solicitud.confirmado_solicitante %}
-                                <span class="confirmado">Confirmado</span>
-                            {% else %}
-                                <span class="pendiente">Pendiente</span>
+                            <span>Recogida</span>
+                            <strong>{{ solicitud.direccion_recogida|default:"No registrada" }}</strong>
+                        </div>
+                        <div>
+                            <span>Entrega</span>
+                            <strong>{{ solicitud.direccion|default:"No registrada" }}</strong>
+                            {% if solicitud.descripcion_lugar %}
+                                <small>{{ solicitud.descripcion_lugar }}</small>
                             {% endif %}
                         </div>
+                    </div>
+                </div>
 
-                        <div style="margin-top: 7px;">
-                            Propietario:
+                <!-- Confirmaciones -->
+                <div>
+                    <p class="sol-conf-title">Confirmaciones</p>
 
-                            {% if solicitud.confirmado_propietario %}
-                                <span class="confirmado">Confirmado</span>
-                            {% else %}
-                                <span class="pendiente">Pendiente</span>
-                            {% endif %}
-                        </div>
-                    </td>
+                    <div class="sol-conf-row">
+                        <span>Solicitante</span>
+                        {% if solicitud.confirmado_solicitante %}
+                            <span class="sol-ok">✓ Confirmado</span>
+                        {% else %}
+                            <span class="sol-pend">Pendiente</span>
+                        {% endif %}
+                    </div>
 
-                    <td>
-                        {{ solicitud.creado_en|date:"d/m/Y H:i"|default:"No disponible" }}
-                    </td>
+                    <div class="sol-conf-row">
+                        <span>Propietario</span>
+                        {% if solicitud.confirmado_propietario %}
+                            <span class="sol-ok">✓ Confirmado</span>
+                        {% else %}
+                            <span class="sol-pend">Pendiente</span>
+                        {% endif %}
+                    </div>
 
-                    <td>
-                        {{ solicitud.fecha_entrega|date:"d/m/Y H:i"|default:"Pendiente" }}
-                    </td>
+                    <button type="button" class="sol-btn" aria-expanded="false">Ver detalle</button>
+                </div>
 
-                </tr>
+            </div>
 
-                {% endfor %}
+            <!-- Detalle (toda la información de la tabla anterior) -->
+            <div class="sol-detail">
+                <div>
+                    <span>Solicitante</span>
+                    <strong>{{ solicitud.nombre_solicitante|default:"No disponible" }}</strong>
+                    <span>{{ solicitud.correo_solicitante|default:"Sin correo" }}</span>
+                </div>
+                <div>
+                    <span>Propietario</span>
+                    <strong>{{ solicitud.nombre_propietario|default:"No disponible" }}</strong>
+                    <span>{{ solicitud.correo_propietario|default:"Sin correo" }}</span>
+                </div>
+                <div>
+                    <span>Estado del intercambio</span>
+                    <strong>{{ solicitud.estado|default:"Sin estado" }}</strong>
+                </div>
+                <div>
+                    <span>Estado de entrega</span>
+                    <strong>{{ solicitud.estado_entrega|default:"Sin asignar" }}</strong>
+                </div>
+                <div>
+                    <span>Fecha de creación</span>
+                    <strong>{{ solicitud.creado_en|date:"d/m/Y H:i"|default:"No disponible" }}</strong>
+                </div>
+                <div>
+                    <span>Fecha de entrega</span>
+                    <strong>{{ solicitud.fecha_entrega|date:"d/m/Y H:i"|default:"Pendiente" }}</strong>
+                </div>
+                {% if solicitud.descripcion_producto %}
+                <div>
+                    <span>Descripción del producto</span>
+                    <strong>{{ solicitud.descripcion_producto }}</strong>
+                </div>
+                {% endif %}
+            </div>
 
-            </tbody>
-        </table>
+        </article>
+        {% endwith %}
 
-        {% else %}
+        {% endfor %}
 
-        <div class="vacio">
-            <strong>No hay solicitudes de entrega registradas.</strong>
-            Cuando existan solicitudes, aparecerán en esta tabla.
+        <div class="sw-card empty-state sol-empty-filter" id="sol-empty-filter">
+            <div class="empty-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            <h3>Sin solicitudes en este estado</h3>
+            <p>Prueba con otro filtro para ver más intercambios.</p>
         </div>
 
-        {% endif %}
-
     </div>
+
+    {% else %}
+
+    <div class="sw-card empty-state">
+        <div class="empty-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+        </div>
+        <h3>No hay solicitudes de entrega registradas</h3>
+        <p>Cuando los usuarios soliciten un intercambio con entrega, aparecerán aquí.</p>
+    </div>
+
+    {% endif %}
 
 </div>
 
+{% endblock %}
+
+
+{% block scripts %}
+<script>
+(function () {
+    var cards = Array.prototype.slice.call(document.querySelectorAll(".sol-card"));
+    if (!cards.length) return;
+
+    // Contadores por estado
+    document.querySelectorAll("[data-count]").forEach(function (b) {
+        var estado = b.getAttribute("data-count");
+        b.textContent = cards.filter(function (c) { return c.dataset.estado === estado; }).length;
+    });
+
+    // Filtro por chips
+    var vacio = document.getElementById("sol-empty-filter");
+    document.querySelectorAll(".sol-chip").forEach(function (chip) {
+        chip.addEventListener("click", function () {
+            document.querySelectorAll(".sol-chip").forEach(function (c) { c.classList.remove("active"); });
+            chip.classList.add("active");
+            var filtro = chip.dataset.filtro;
+            var visibles = 0;
+            cards.forEach(function (card) {
+                var mostrar = filtro === "todas" || card.dataset.estado === filtro;
+                card.style.display = mostrar ? "" : "none";
+                if (mostrar) visibles++;
+            });
+            vacio.style.display = visibles ? "none" : "block";
+        });
+    });
+
+    // Ver detalle
+    cards.forEach(function (card) {
+        var btn = card.querySelector(".sol-btn");
+        btn.addEventListener("click", function () {
+            var abierto = card.classList.toggle("open");
+            btn.textContent = abierto ? "Ocultar detalle" : "Ver detalle";
+            btn.setAttribute("aria-expanded", abierto ? "true" : "false");
+        });
+    });
+})();
+</script>
 {% endblock %}

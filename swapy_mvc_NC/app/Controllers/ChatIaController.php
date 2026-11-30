@@ -124,6 +124,15 @@ class ChatIaController extends BaseController
 
             $data = json_decode($respuestaCruda, true);
 
+            if ($httpCode === 401) {
+                log_message('error', 'Groq: API key inválida o revocada.');
+                return $this->response->setJSON(['ok' => false, 'error' => 'La clave de la IA no es válida. Genera una nueva en console.groq.com/keys y ponla en GROQ_API_KEY (.env).']);
+            }
+
+            if ($httpCode === 429) {
+                return $this->response->setJSON(['ok' => false, 'error' => 'La IA recibió demasiados mensajes. Espera unos segundos e inténtalo de nuevo.']);
+            }
+
             if ($httpCode !== 200 || empty($data['choices'][0]['message']['content'])) {
                 log_message('error', 'Respuesta inesperada de Groq: ' . $respuestaCruda);
                 return $this->response->setJSON(['ok' => false, 'error' => 'El servicio de IA no respondió correctamente.']);

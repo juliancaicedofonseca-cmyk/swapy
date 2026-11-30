@@ -1,25 +1,227 @@
+{% extends "panel/base_admin.html" %}
 
-{% load static %}
-<!DOCTYPE html>
-<html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Personas registradas | Swapy</title>
+{% block titulo %}Personas registradas | Swapy{% endblock %}
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:wght@400;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+{% block personas_active %}active{% endblock %}
 
-    <link rel="stylesheet" href="{% static 'panel/admin.css' %}">
-
+{% block estilos %}
     <style>
+        :root {
+            --paper-soft: #F6F8FB;
+        }
+
+        /* ===== Rediseño tabla de personas ===== */
+        .section-header p {
+            margin: 6px 0 0;
+        }
+
+        .personas-card {
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-card);
+            overflow: hidden;
+        }
+
+        .personas-toolbar {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 16px 18px;
+            flex-wrap: wrap;
+        }
+
+        .personas-toolbar .search-form {
+            flex: 1;
+            min-width: 240px;
+            position: relative;
+        }
+
+        .personas-toolbar .search-form svg {
+            position: absolute;
+            left: 13px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 16px;
+            height: 16px;
+            fill: none;
+            stroke: var(--text-muted);
+            stroke-width: 2;
+            stroke-linecap: round;
+            pointer-events: none;
+        }
+
+        .personas-toolbar .search-form input {
+            padding-left: 38px !important;
+            background: #FFFFFF !important;
+        }
+
+        .personas-toolbar .search-form input:focus {
+            outline: none;
+            border-color: var(--slate) !important;
+        }
+
+        .rol-chips {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .rol-chip {
+            padding: 8px 14px;
+            border-radius: 999px;
+            border: 1px solid var(--line);
+            background: #FFFFFF;
+            color: var(--ink);
+            font-size: 12.5px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.15s ease;
+        }
+
+        .rol-chip:hover {
+            border-color: var(--slate);
+        }
+
+        .rol-chip.active {
+            background: var(--ink);
+            border-color: var(--ink);
+            color: #FFFFFF;
+        }
+
+        .persona-cell {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            min-width: 0;
+        }
+
+        .persona-avatar {
+            width: 34px;
+            height: 34px;
+            flex-shrink: 0;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 13px;
+            font-weight: 700;
+            background: var(--slate-soft);
+            color: var(--slate-dark);
+        }
+
+        .persona-avatar.rol-empleado {
+            background: var(--marigold-soft);
+            color: var(--marigold-dark);
+        }
+
+        .persona-avatar.rol-administrador {
+            background: var(--ink);
+            color: var(--marigold);
+        }
+
+        .persona-nombre {
+            font-weight: 700;
+            color: var(--ink);
+            line-height: 1.25;
+        }
+
+        .persona-correo {
+            font-size: 12px;
+            color: var(--text-muted);
+            overflow-wrap: anywhere;
+        }
+
+        .persona-doc {
+            color: var(--text-muted);
+            white-space: nowrap;
+        }
+
+        .verif-si {
+            color: var(--leaf-dark);
+            font-weight: 700;
+            font-size: 13px;
+            white-space: nowrap;
+        }
+
+        .verif-no {
+            color: var(--text-muted);
+            font-size: 13px;
+        }
+
+        .users-table th:last-child,
+        .users-table td:last-child {
+            text-align: right;
+        }
+
+        .acciones-usuario {
+            justify-content: flex-end;
+        }
+
+        .btn-accion svg {
+            width: 15px;
+            height: 15px;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .btn-accion.btn-editar-ico {
+            color: var(--slate);
+        }
+
+        .btn-accion.btn-estado {
+            color: #D9822B;
+        }
+
+        .btn-accion.btn-estado.activar {
+            color: var(--leaf);
+        }
+
+        .btn-accion.btn-eliminar {
+            color: var(--brick);
+            border-color: #F5C9C9;
+            background: #FFF7F7;
+        }
+
+        .personas-footer {
+            padding: 14px 20px;
+            border-top: 1px solid var(--line);
+            font-size: 12.5px;
+            color: var(--text-muted);
+        }
+
+        .personas-sin-resultados td {
+            text-align: center !important;
+            padding: 34px 20px !important;
+            color: var(--text-muted);
+        }
+
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px 18px;
+            border-radius: var(--radius-sm);
+            background: var(--ink);
+            color: #FFFFFF;
+            font-weight: 700;
+            font-size: 14px;
+            transition: 0.2s ease;
+        }
+
+        .btn-primary:hover {
+            background: var(--ink-soft);
+        }
+        /* ===== Estilos existentes (adaptados a la paleta azul) ===== */
         .table-container {
             overflow-x: auto;
         }
 
         .users-table {
-            min-width: 1100px;
+            min-width: 860px;
         }
 
         .search-form {
@@ -94,15 +296,15 @@
         }
 
         .mensaje-exito {
-            background: #e5f5eb;
-            color: #176b3a;
-            border: 1px solid #b8e2c6;
+            background: #DFF2FB;
+            color: #0E6A94;
+            border: 1px solid #B8DDF0;
         }
 
         .mensaje-error {
-            background: #fff0ed;
-            color: #a33c2c;
-            border: 1px solid #e8b8ae;
+            background: #FDECEC;
+            color: #A93232;
+            border: 1px solid #F5C9C9;
         }
 
         .mensaje-advertencia {
@@ -146,13 +348,13 @@
         }
 
         .btn-eliminar:hover {
-            background: #fff0ed;
-            border-color: #e8b8ae;
+            background: #FDECEC;
+            border-color: #F5C9C9;
         }
 
         .btn-estado:hover {
-            background: #edf5ef;
-            border-color: #b8d8c1;
+            background: var(--leaf-soft);
+            border-color: #B8DDF0;
         }
 
         .sin-acciones {
@@ -176,7 +378,7 @@
             justify-content: center;
             align-items: center;
             padding: 25px;
-            background: rgba(15, 25, 20, 0.68);
+            background: rgba(15, 42, 74, 0.68);
             backdrop-filter: blur(4px);
         }
 
@@ -218,14 +420,14 @@
             margin: 12px 12px -50px 0;
             border: none;
             border-radius: 50%;
-            background: #edf0eb;
+            background: #EEF2F7;
             color: var(--ink);
             font-size: 25px;
             cursor: pointer;
         }
 
         .modal-editar-cerrar:hover {
-            background: #dce4dc;
+            background: #E2E8F0;
         }
 
         .modal-editar-cuerpo {
@@ -311,7 +513,7 @@
         }
 
         .modal-editar-cuerpo .grupo input[readonly] {
-            background: #edf0eb;
+            background: #EEF2F7;
             color: var(--text-muted);
             cursor: not-allowed;
         }
@@ -355,9 +557,9 @@
             padding: 14px 16px;
             margin-bottom: 22px;
             border-radius: var(--radius-sm);
-            background: #fff0ed;
-            color: #a33c2c;
-            border: 1px solid #e8b8ae;
+            background: #FDECEC;
+            color: #A93232;
+            border: 1px solid #F5C9C9;
             font-size: 14px;
         }
 
@@ -408,7 +610,7 @@
         }
 
         .modal-editar-cuerpo .btn-cancelar:hover {
-            background: #e8ece5;
+            background: #E2E8F0;
         }
 
         .modal-cargando {
@@ -443,7 +645,7 @@
             justify-content: center;
             align-items: center;
             padding: 20px;
-            background: rgba(15, 25, 20, 0.72);
+            background: rgba(15, 42, 74, 0.72);
             backdrop-filter: blur(5px);
         }
 
@@ -470,7 +672,7 @@
             height: 65px;
             margin: 0 auto 20px;
             border-radius: 50%;
-            background: #fff0ed;
+            background: #FDECEC;
             font-size: 30px;
         }
 
@@ -518,10 +720,10 @@
         .modal-eliminar-advertencia {
             padding: 13px;
             margin-bottom: 20px;
-            border: 1px solid #e8b8ae;
+            border: 1px solid #F5C9C9;
             border-radius: 9px;
-            background: #fff0ed;
-            color: #a33c2c;
+            background: #FDECEC;
+            color: #A93232;
             font-size: 13px;
             line-height: 1.5;
         }
@@ -552,7 +754,7 @@
 
         .modal-eliminar-grupo input:focus {
             outline: none;
-            border-color: #bd5547;
+            border-color: #D64545;
             background: white;
         }
 
@@ -579,7 +781,7 @@
         }
 
         .btn-confirmar-eliminacion {
-            background: #b83d32;
+            background: #D64545;
             color: white;
         }
 
@@ -589,7 +791,7 @@
         }
 
         .btn-confirmar-eliminacion:not(:disabled):hover {
-            background: #922d25;
+            background: #A93232;
         }
 
         @media (max-width: 700px) {
@@ -651,93 +853,9 @@
             }
         }
     </style>
-</head>
+{% endblock %}
 
-<body>
-
-<div class="admin-wrapper">
-
-    <!-- BARRA LATERAL -->
-    <aside class="sidebar">
-
-        <div class="brand-mark">
-            <div class="brand-wordmark">SWAPY<span>.</span></div>
-        </div>
-
-        <p class="role-tag">Panel de administración</p>
-
-        <nav class="sidebar-nav">
-            <ul>
-                <li>
-                    <a href="{% url 'panel_dashboard' %}" class="nav-item">
-                        📊 Inicio
-                    </a>
-                </li>
-
-                <li>
-                    <a href="{% url 'panel_personas' %}" class="nav-item active">
-                        👥 Personas registradas
-                    </a>
-                </li>
-
-                <li>
-    <a href="{% url 'panel_preguntas' %}" class="nav-item">
-        ❓ Preguntas de usuarios
-    </a>
-</li>
-
-<li>
-    <a href="{% url 'panel_denuncias' %}" class="nav-item">
-        🚩 Denuncias
-    </a>
-</li>
-                <li>
-                    <span class="nav-item">📦 Solicitudes de entrega</span>
-                </li>
-
-                <li>
-                    <span class="nav-item">⭐ Usuarios Premium</span>
-                </li>
-
-                <li>
-                    <span class="nav-item">📈 Reportes</span>
-                </li>
-            </ul>
-        </nav>
-
-        <div class="sidebar-footer">
-            <form method="POST" action="{% url 'panel_logout' %}">
-                {% csrf_token %}
-
-                <button type="submit" class="sidebar-btn sidebar-btn-logout">
-                    Cerrar sesión
-                </button>
-            </form>
-        </div>
-
-    </aside>
-
-    <!-- CONTENIDO PRINCIPAL -->
-    <div class="admin-main">
-
-        <header class="topbar">
-            <div class="topbar-right">
-                <div class="topbar-profile">
-
-                    <div class="topbar-avatar">
-                        {{ correo|first|upper }}
-                    </div>
-
-                    <div>
-                        <div class="topbar-profile-role">Administrador</div>
-                        <small>{{ correo }}</small>
-                    </div>
-
-                </div>
-            </div>
-        </header>
-
-        <main class="main-content-admin">
+{% block contenido %}
 
             <!-- ENCABEZADO -->
             <div class="section-header">
@@ -745,12 +863,13 @@
                 <div>
                     <span class="eyebrow">Gestión de usuarios</span>
                     <h1>Personas registradas</h1>
+                    <p>Administra cuentas, roles y verificaciones.</p>
                 </div>
 
                 <div class="personas-actions">
 
                     <a href="{% url 'panel_importar_personas' %}" class="btn-importar">
-                        📥 Importar personas
+                        Importar personas
                     </a>
 
                     <a href="{% url 'panel_crear_persona' %}" class="btn-primary">
@@ -834,38 +953,41 @@
                 </div>
             {% endif %}
 
-            <!-- INFORMACIÓN -->
-            <div class="table-info">
-                Usuarios encontrados: {{ usuarios|length }}
-            </div>
-
             <!-- TABLA -->
-            <section class="table-container">
+            <section class="personas-card">
 
-                <div class="table-toolbar">
-                    <form method="GET" class="search-form">
+                <div class="personas-toolbar">
+                    <form method="GET" class="search-form" role="search">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
 
                         <input
                             type="text"
                             name="buscar"
-                            placeholder="Buscar por nombre, correo, documento o rol..."
+                            id="buscarPersonas"
+                            placeholder="Buscar por nombre, correo o documento..."
                             value="{{ busqueda }}"
+                            aria-label="Buscar personas"
                         >
 
                         <button type="submit">Buscar</button>
 
                     </form>
+
+                    <div class="rol-chips" role="group" aria-label="Filtrar por rol">
+                        <button type="button" class="rol-chip active" data-rol="todos">Todos</button>
+                        <button type="button" class="rol-chip" data-rol="cliente">Cliente</button>
+                        <button type="button" class="rol-chip" data-rol="empleado">Empleado</button>
+                        <button type="button" class="rol-chip" data-rol="administrador">Administrador</button>
+                    </div>
                 </div>
 
+                <div class="table-container" style="border:none;border-radius:0;box-shadow:none;">
                 <table class="users-table">
 
                     <thead>
                         <tr>
-                            <th>ID</th>
-                            <th>Tipo documento</th>
-                            <th>Número documento</th>
-                            <th>Usuario</th>
-                            <th>Correo</th>
+                            <th>Persona</th>
+                            <th>Documento</th>
                             <th>Rol</th>
                             <th>Estado</th>
                             <th>Verificado</th>
@@ -873,27 +995,33 @@
                         </tr>
                     </thead>
 
-                    <tbody>
+                    <tbody id="tablaPersonas">
 
                         {% for usuario in usuarios %}
 
-                        <tr>
+                        <tr class="fila-persona" data-rol="{{ usuario.rol|default:''|lower }}">
 
-                            <td>{{ usuario.id_usuario }}</td>
-
+                            <!-- PERSONA -->
                             <td>
-                                {{ usuario.pkfk_id_doc.tipo_doc|default:"—" }}
+                                <div class="persona-cell">
+                                    <span class="persona-avatar rol-{{ usuario.rol|default:''|lower }}">
+                                        {{ usuario.username|default:usuario.nombre|default:usuario.correo|default:"?"|first|upper }}
+                                    </span>
+                                    <div>
+                                        <div class="persona-nombre">{{ usuario.username|default:usuario.nombre|default:"Sin nombre" }}</div>
+                                        <div class="persona-correo">{{ usuario.correo }}</div>
+                                    </div>
+                                </div>
                             </td>
 
-                            <td>
-                                {{ usuario.numero_documento|default:"—" }}
+                            <!-- DOCUMENTO -->
+                            <td class="persona-doc">
+                                {% if usuario.numero_documento %}
+                                    {{ usuario.pkfk_id_doc.tipo_doc|default:"" }} {{ usuario.numero_documento }}
+                                {% else %}
+                                    —
+                                {% endif %}
                             </td>
-
-                            <td>
-                                {{ usuario.username|default:usuario.nombre|default:"—" }}
-                            </td>
-
-                            <td>{{ usuario.correo }}</td>
 
                             <!-- ROL -->
                             <td>
@@ -919,7 +1047,7 @@
                                 {% elif usuario.estado|lower == "inactivo" %}
                                     <span class="badge badge-inactivo">Inactivo</span>
                                 {% else %}
-                                    <span class="badge badge-usuario">
+                                    <span class="badge badge-pendiente">
                                         {{ usuario.estado|default:"Sin estado" }}
                                     </span>
                                 {% endif %}
@@ -928,9 +1056,9 @@
                             <!-- VERIFICACIÓN -->
                             <td>
                                 {% if usuario.verificado|upper == "SI" or usuario.verificado == "1" %}
-                                    <span class="badge badge-si">✓ Sí</span>
+                                    <span class="verif-si">✓ Sí</span>
                                 {% else %}
-                                    <span class="badge badge-no">No</span>
+                                    <span class="verif-no">No</span>
                                 {% endif %}
                             </td>
 
@@ -944,12 +1072,12 @@
                                         <!-- EDITAR -->
                                         <button
                                             type="button"
-                                            class="btn-accion btn-abrir-edicion"
+                                            class="btn-accion btn-editar-ico btn-abrir-edicion"
                                             data-url="{% url 'panel_editar_persona' usuario.id_usuario %}"
                                             title="Editar persona"
                                             aria-label="Editar persona"
                                         >
-                                            ✏️
+                                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 3a2.83 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>
                                         </button>
 
                                         <!-- ACTIVAR / DESACTIVAR -->
@@ -962,13 +1090,14 @@
 
                                             <button
                                                 type="submit"
-                                                class="btn-accion btn-estado"
-                                                title="{% if usuario.estado|lower == 'activo' %}Desactivar cuenta{% else %}Activar cuenta{% endif %}"
+                                                class="btn-accion btn-estado{% if usuario.estado|lower != 'activo' %} activar{% endif %}"
+                                                title="{% if usuario.estado|lower == 'activo' %}Suspender cuenta{% else %}Activar cuenta{% endif %}"
+                                                aria-label="{% if usuario.estado|lower == 'activo' %}Suspender cuenta{% else %}Activar cuenta{% endif %}"
                                             >
                                                 {% if usuario.estado|lower == "activo" %}
-                                                    🔴
+                                                    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg>
                                                 {% else %}
-                                                    🟢
+                                                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
                                                 {% endif %}
                                             </button>
                                         </form>
@@ -985,7 +1114,24 @@
                                             title="Eliminar persona"
                                             aria-label="Eliminar persona"
                                         >
-                                            🗑️
+                                            <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
+                                        </button>
+
+                                    {% elif usuario.rol|lower == "cliente" %}
+
+                                        <!-- CLIENTES: SOLO ELIMINAR -->
+                                        <button
+                                            type="button"
+                                            class="btn-accion btn-eliminar btn-abrir-eliminacion"
+                                            data-url="{% url 'panel_eliminar_persona' usuario.id_usuario %}"
+                                            data-id="{{ usuario.id_usuario }}"
+                                            data-usuario="{{ usuario.username|default:usuario.nombre|default:'Sin usuario' }}"
+                                            data-correo="{{ usuario.correo|default:'Sin correo' }}"
+                                            data-rol="{{ usuario.rol|default:'Sin rol' }}"
+                                            title="Eliminar cliente (también se borran sus productos, chats y pagos)"
+                                            aria-label="Eliminar cliente"
+                                        >
+                                            <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
                                         </button>
 
                                     {% else %}
@@ -1003,27 +1149,37 @@
                         {% empty %}
 
                         <tr>
-                            <td colspan="9">
+                            <td colspan="6">
                                 <div class="empty-state">
-                                    <div class="empty-icon">👥</div>
-                                    No se encontraron usuarios.
+                                    <div class="empty-icon">
+                                        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+                                    </div>
+                                    <h3>No se encontraron personas</h3>
+                                    <p>{% if busqueda %}Prueba con otro nombre, correo o documento.{% else %}Cuando alguien se registre aparecerá aquí.{% endif %}</p>
                                 </div>
                             </td>
                         </tr>
 
                         {% endfor %}
 
+                        <tr class="personas-sin-resultados" id="personasSinResultados" hidden>
+                            <td colspan="6">No hay personas con ese rol en los resultados.</td>
+                        </tr>
+
                     </tbody>
 
                 </table>
+                </div>
+
+                <div class="personas-footer" id="personasFooter">
+                    Mostrando {{ usuarios|length }} de {{ usuarios|length }} persona{{ usuarios|length|pluralize }}
+                </div>
 
             </section>
 
-        </main>
+{% endblock %}
 
-    </div>
-
-</div>
+{% block scripts %}
 
 <!-- =================================
      VENTANA FLOTANTE DE EDICIÓN
@@ -1081,7 +1237,7 @@
         aria-labelledby="tituloModalEliminar"
     >
 
-        <div class="modal-eliminar-icono">🗑️</div>
+        <div class="modal-eliminar-icono"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#D64545" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg></div>
 
         <h2 id="tituloModalEliminar">
             Eliminar persona
@@ -1506,5 +1662,62 @@ document.addEventListener("DOMContentLoaded", function () {
 });
 </script>
 
-</body>
-</html>
+<!-- =================================
+     FILTRO RÁPIDO POR ROL Y TEXTO
+================================= -->
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const filas = Array.from(document.querySelectorAll("#tablaPersonas .fila-persona"));
+    const chips = document.querySelectorAll(".rol-chip");
+    const buscador = document.getElementById("buscarPersonas");
+    const footer = document.getElementById("personasFooter");
+    const sinResultados = document.getElementById("personasSinResultados");
+
+    let rolActual = "todos";
+
+    function aplicarFiltros() {
+
+        const texto = (buscador ? buscador.value : "").trim().toLowerCase();
+        let visibles = 0;
+
+        filas.forEach(function (fila) {
+            const coincideRol = rolActual === "todos" || fila.dataset.rol === rolActual;
+            const coincideTexto = !texto || fila.textContent.toLowerCase().includes(texto);
+            const mostrar = coincideRol && coincideTexto;
+
+            fila.hidden = !mostrar;
+            if (mostrar) visibles++;
+        });
+
+        if (footer) {
+            footer.textContent = "Mostrando " + visibles + " de " + filas.length +
+                (filas.length === 1 ? " persona" : " personas");
+        }
+
+        if (sinResultados) {
+            sinResultados.hidden = !(filas.length > 0 && visibles === 0);
+            sinResultados.querySelector("td").textContent = texto
+                ? "No hay personas que coincidan con la búsqueda."
+                : "No hay personas con ese rol en los resultados.";
+        }
+    }
+
+    chips.forEach(function (chip) {
+        chip.addEventListener("click", function () {
+            chips.forEach(function (c) { c.classList.remove("active"); });
+            chip.classList.add("active");
+            rolActual = chip.dataset.rol;
+            aplicarFiltros();
+        });
+    });
+
+    if (buscador) {
+        buscador.addEventListener("input", aplicarFiltros);
+    }
+
+});
+</script>
+
+{% endblock %}

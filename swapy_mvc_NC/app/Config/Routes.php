@@ -56,6 +56,7 @@ $routes->get('empleado', 'EmpleadoController::index');
 $routes->post('empleado/login', 'EmpleadoController::login');
 $routes->get('empleado/dashboard', 'EmpleadoController::dashboard');
 $routes->get('empleado/logout', 'EmpleadoController::logout');
+$routes->get('empleado/notificaciones', 'EmpleadoController::notificaciones');
 $routes->post('empleado/cambiarEstado', 'EmpleadoController::cambiarEstado');
 $routes->post('empleado/intercambio/estado', 'EmpleadoController::actualizarEstadoIntercambio');
 

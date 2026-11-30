@@ -149,40 +149,6 @@ class UsuarioPreguntas(models.Model):
 
 
 # ==========================================
-# PREGUNTAS FRECUENTES
-# ==========================================
-
-class Faqs(models.Model):
-    id_faq = models.AutoField(primary_key=True)
-    pregunta = models.TextField()
-    respuesta = models.TextField()
-    categoria = models.CharField(max_length=100)
-    orden = models.IntegerField(blank=True, null=True)
-    activo = models.IntegerField(blank=True, null=True)
-
-    class Meta:
-        managed = False
-        db_table = 'faqs'
-
-
-# ==========================================
-# DENUNCIAS GENERALES
-# ==========================================
-
-class Denuncias(models.Model):
-    id_denuncia = models.AutoField(primary_key=True)
-    correo_denunciante = models.CharField(max_length=255)
-    correo_denunciado = models.CharField(max_length=255)
-    motivo = models.CharField(max_length=255)
-    descripcion = models.TextField()
-    estado = models.CharField(max_length=50, blank=True, null=True)
-    fecha_creacion = models.DateTimeField()
-
-    class Meta:
-        managed = False
-        db_table = 'denuncias'
-        
-        # ==========================================
 # RECUPERACIÓN DE CUENTAS
 # ==========================================
 class RecuperarCuenta(models.Model):

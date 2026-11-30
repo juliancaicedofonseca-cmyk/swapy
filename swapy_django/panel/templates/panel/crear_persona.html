@@ -1,20 +1,17 @@
-
+{% extends "panel/base_admin.html" %}
 {% load static %}
-<!DOCTYPE html>
-<html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Registrar persona | Swapy</title>
 
-    <link rel="stylesheet" href="{% static 'panel/admin.css' %}">
+{% block titulo %}Registrar persona | Swapy{% endblock %}
 
-    <style>
+{% block personas_active %}active{% endblock %}
+
+{% block estilos %}
+<style>
         .form-container {
             max-width: 850px;
             margin: 25px auto;
             padding: 30px;
-            background: var(--paper);
+            background: var(--surface);
             border: 1px solid var(--line);
             border-radius: var(--radius-sm);
         }
@@ -43,7 +40,7 @@
             padding: 12px;
             border: 1px solid var(--line);
             border-radius: var(--radius-sm);
-            background: var(--paper);
+            background: var(--surface);
             font-family: inherit;
             font-size: 14px;
         }
@@ -89,8 +86,8 @@
             padding: 12px;
             margin-bottom: 20px;
             border-radius: var(--radius-sm);
-            background: #fee2e2;
-            color: #991b1b;
+            background: #FDECEC;
+            color: #A93232;
         }
 
         .required-note {
@@ -116,80 +113,58 @@
                 padding: 18px;
             }
         }
-    </style>
-</head>
+    
+/* ===== Rediseño Swapy: formularios de personas ===== */
+.persona-page { max-width: 980px; }
+.persona-header { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.btn-volver-personas {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 10px 16px; border-radius: 10px;
+    background: var(--surface); border: 1px solid var(--line);
+    color: var(--ink); font-weight: 600; font-size: 13.5px; text-decoration: none;
+}
+.btn-volver-personas:hover { border-color: var(--slate); background: var(--slate-soft); }
+.btn-volver-personas svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.persona-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 26px;
+    box-shadow: var(--shadow-card);
+}
+.persona-card input, .persona-card select, .persona-card textarea {
+    background: var(--surface) !important;
+    border: 1px solid var(--line) !important;
+    border-radius: 10px !important;
+    color: var(--text);
+    font-family: inherit;
+}
+.persona-card input:focus, .persona-card select:focus, .persona-card textarea:focus {
+    outline: none !important;
+    border-color: var(--slate) !important;
+    box-shadow: 0 0 0 3px rgba(62, 142, 208, 0.15);
+}
+.persona-page .persona-card { margin: 0 !important; max-width: none !important; }
+.persona-card input[readonly] { background: #F6F8FB !important; color: var(--text-muted); }
+.persona-card h2, .persona-card h3 { font-family: var(--font-display); color: var(--ink); letter-spacing: -0.01em; }
+</style>
+{% endblock %}
 
-<body>
-
-<div class="admin-wrapper">
-
-    <aside class="sidebar">
-
-        <div class="brand-mark">
-            <div class="brand-wordmark">SWAPY<span>.</span></div>
-        </div>
-
-        <p class="role-tag">Panel de administración</p>
-
-        <nav class="sidebar-nav">
-            <ul>
-                <li>
-                    <a href="{% url 'panel_dashboard' %}" class="nav-item">
-                        📊 Inicio
-                    </a>
-                </li>
-
-                <li>
-                    <a href="{% url 'panel_personas' %}" class="nav-item active">
-                        👥 Personas registradas
-                    </a>
-                </li>
-
-                <li><span class="nav-item">❓ Preguntas frecuentes</span></li>
-                <li><span class="nav-item">🚩 Denuncias</span></li>
-                <li><span class="nav-item">📦 Solicitudes de entrega</span></li>
-                <li><span class="nav-item">📈 Reportes</span></li>
-            </ul>
-        </nav>
-
-        <div class="sidebar-footer">
-            <form method="POST" action="{% url 'panel_logout' %}">
-                {% csrf_token %}
-                <button type="submit" class="sidebar-btn sidebar-btn-logout">
-                    Cerrar sesión
-                </button>
-            </form>
-        </div>
-
-    </aside>
-
-    <div class="admin-main">
-
-        <header class="topbar">
-            <div class="topbar-right">
-                <div class="topbar-profile">
-                    <div class="topbar-avatar">
-                        {{ correo|first|upper }}
-                    </div>
-
-                    <div>
-                        <div class="topbar-profile-role">Administrador</div>
-                        <small>{{ correo }}</small>
-                    </div>
-                </div>
-            </div>
-        </header>
-
-        <main class="main-content-admin">
-
-            <div class="section-header">
+{% block contenido %}
+<div class="persona-page">
+            <div class="section-header persona-header">
                 <div>
                     <span class="eyebrow">Gestión de usuarios</span>
                     <h1>Registrar persona</h1>
+                    <p>Crea una cuenta de empleado o administrador.</p>
                 </div>
+                <a href="{% url 'panel_personas' %}" class="btn-volver-personas">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+            Volver a personas
+        </a>
             </div>
 
-            <section class="form-container">
+            <section class="form-container persona-card">
 
                 <p class="required-note">
                     Los campos marcados con * son obligatorios.
@@ -366,12 +341,5 @@
                 </form>
 
             </section>
-
-        </main>
-
-    </div>
-
 </div>
-
-</body>
-</html>
+{% endblock %}

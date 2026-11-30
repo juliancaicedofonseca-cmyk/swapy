@@ -21,26 +21,24 @@
         <div class="nav-label">Gestión</div>
         <a href="javascript:void(0);" class="nav-item" onclick="go('intercambios')" id="nav-intercambios">
             <span class="nav-icon">🔄</span> Reporte Intercambios
-            <span class="nav-badge" th:text="${#lists.size(intercambios)}">0</span>
         </a>
         <a href="javascript:void(0);" class="nav-item" onclick="go('reportes')" id="nav-reportes">
             <span class="nav-icon">📊</span> Reportes
         </a>
         <a href="javascript:void(0);" class="nav-item" onclick="go('solicitudes')" id="nav-solicitudes">
             <span class="nav-icon">🚚</span> Solicitudes de Entrega
-            <span class="nav-badge" th:text="${#lists.size(solicitudesPendientes)}">0</span>
+            <span class="nav-badge" th:if="${!#lists.isEmpty(solicitudesPendientes)}" th:text="${#lists.size(solicitudesPendientes)}">0</span>
         </a>
         <a href="javascript:void(0);" class="nav-item" onclick="go('entregas')" id="nav-entregas">
             <span class="nav-icon">📦</span> Mis Entregas
-            <span class="nav-badge" th:text="${stats.entregasPendientesHoy}">0</span>
+            <span class="nav-badge" th:if="${stats.entregasPendientesHoy > 0}" th:text="${stats.entregasPendientesHoy}">0</span>
         </a>
         <a href="javascript:void(0);" class="nav-item" onclick="go('denuncias')" id="nav-denuncias">
             <span class="nav-icon">🚩</span> Denuncias
-            <span class="nav-badge" th:text="${stats.denunciasActivas}">0</span>
+            <span class="nav-badge" th:if="${stats.denunciasActivas > 0}" th:text="${stats.denunciasActivas}">0</span>
         </a>
         <a href="javascript:void(0);" class="nav-item" onclick="go('empleados')" id="nav-empleados">
             <span class="nav-icon">🧑‍💼</span> Empleados
-            <span class="nav-badge" th:text="${#lists.size(empleados)}">0</span>
         </a>
 
         <div class="nav-label">Soporte</div>
@@ -62,7 +60,7 @@
         <div class="topbar-title" id="topbar-title">Inicio <span>/ Dashboard</span></div>
     </div>
     <div class="topbar-right">
-        <div class="topbar-notif" title="Notificaciones">🔔<span class="notif-dot"></span></div>
+        <div class="topbar-notif" title="Notificaciones" th:attr="data-url=@{/api/empleado/notificaciones}">🔔<span class="notif-dot"></span></div>
         <div class="user-chip">
             <div class="user-avatar" th:text="${#strings.substring(empleado.persona.primerNombre,0,1)} + ${#strings.substring(empleado.persona.primerApellido,0,1)}">JD</div>
             <div>

@@ -344,6 +344,7 @@ def dashboard(request):
                 i.estado_entrega,
                 i.creado_en,
                 p.nombre_producto,
+                p.imagen AS imagen_producto,
                 COALESCE(
                     NULLIF(u.username, ''),
                     u.correo
@@ -1546,8 +1547,10 @@ def eliminar_persona(request, id_usuario):
 
     rol = (usuario.rol or "").strip().lower()
 
-    # SOLO SE PERMITE ELIMINAR ADMINISTRADORES Y EMPLEADOS.
-    if rol not in ["administrador", "empleado"]:
+    # SE PERMITE ELIMINAR ADMINISTRADORES, EMPLEADOS Y CLIENTES.
+    # (Al eliminar un cliente, la BD borra en cascada sus productos, chats,
+    #  pagos y suscripción premium.)
+    if rol not in ["administrador", "empleado", "cliente"]:
         return redirect(
             "/panel/personas/?accion_no_permitida=1"
         )
@@ -1873,6 +1876,7 @@ def solicitudes_entrega(request):
             SELECT
                 i.*,
                 p.nombre_producto,
+                p.imagen AS imagen_producto,
                 COALESCE(NULLIF(us.username, ''), us.correo)
                     AS nombre_solicitante,
                 COALESCE(NULLIF(up.username, ''), up.correo)

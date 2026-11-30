@@ -1,19 +1,12 @@
-
+{% extends "panel/base_admin.html" %}
 {% load static %}
-<!DOCTYPE html>
-<html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Importar personas | Swapy</title>
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:wght@400;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+{% block titulo %}Importar personas | Swapy{% endblock %}
 
-    <link rel="stylesheet" href="{% static 'panel/admin.css' %}">
+{% block personas_active %}active{% endblock %}
 
-    <style>
+{% block estilos %}
+<style>
         .import-page {
             max-width: 1150px;
             margin: 0 auto;
@@ -50,11 +43,11 @@
         }
 
         .import-card {
-            background: var(--paper);
+            background: var(--surface);
             border: 1px solid var(--line);
             border-radius: 16px;
             padding: 26px;
-            box-shadow: 0 5px 20px rgba(20, 35, 50, 0.035);
+            box-shadow: var(--shadow-card);
         }
 
         .card-heading {
@@ -70,8 +63,8 @@
             display: grid;
             place-items: center;
             border-radius: 12px;
-            background: #e8f3f5;
-            color: #176579;
+            background: #E3F1FC;
+            color: #245F96;
             font-size: 21px;
             flex-shrink: 0;
         }
@@ -90,19 +83,19 @@
 
         .upload-zone {
             display: block;
-            border: 2px dashed #b9cbd0;
+            border: 2px dashed #B9D3EA;
             border-radius: 14px;
             padding: 36px 20px;
             text-align: center;
-            background: #f7faf9;
+            background: #F7FAFD;
             cursor: pointer;
             transition: 0.2s ease;
         }
 
         .upload-zone:hover,
         .upload-zone.dragging {
-            border-color: #278b75;
-            background: #eff8f4;
+            border-color: #3E8ED0;
+            background: #EEF6FD;
         }
 
         .upload-icon {
@@ -112,8 +105,8 @@
             display: grid;
             place-items: center;
             border-radius: 17px;
-            background: #e3f2ec;
-            color: #23785f;
+            background: #DFF2FB;
+            color: #0E6A94;
             font-size: 27px;
         }
 
@@ -138,8 +131,8 @@
             margin-top: 15px;
             padding: 12px 14px;
             border-radius: 9px;
-            background: #edf7f1;
-            color: #236c4c;
+            background: #DFF2FB;
+            color: #0E6A94;
             font-size: 13px;
             overflow-wrap: anywhere;
         }
@@ -162,7 +155,7 @@
             color: var(--text-muted);
             font-size: 11px;
             font-weight: 700;
-            background: var(--paper);
+            background: var(--surface);
         }
 
         .primary-action {
@@ -190,11 +183,11 @@
         }
 
         .secondary-action {
-            background: #247c67;
+            background: #0F2A4A;
         }
 
         .secondary-action:hover {
-            background: #19654f;
+            background: #16375E;
         }
 
         .instructions-list {
@@ -214,8 +207,8 @@
             display: grid;
             place-items: center;
             border-radius: 8px;
-            background: #eaf1f4;
-            color: #376477;
+            background: #E6F0FA;
+            color: #245F96;
             font-size: 12px;
             font-weight: 700;
             flex-shrink: 0;
@@ -239,7 +232,7 @@
             padding: 15px;
             margin-top: 22px;
             border-radius: 10px;
-            background: #f0f5f6;
+            background: #F6F8FB;
         }
 
         .limit-box strong {
@@ -270,8 +263,8 @@
         .columns-code {
             padding: 12px;
             border-radius: 8px;
-            background: #f3f5f5;
-            color: #40545c;
+            background: #F1F5F9;
+            color: #5B6B82;
             font-family: "IBM Plex Mono", monospace;
             font-size: 10px;
             line-height: 1.9;
@@ -287,15 +280,15 @@
         }
 
         .feedback-error {
-            color: #9a3434;
-            background: #fff0ef;
-            border: 1px solid #f0ceca;
+            color: #A93232;
+            background: #FDECEC;
+            border: 1px solid #F5C6C6;
         }
 
         .feedback-success {
-            color: #236b49;
-            background: #edf8f0;
-            border: 1px solid #c8e7d1;
+            color: #0E6A94;
+            background: #DFF2FB;
+            border: 1px solid #B9DDF2;
         }
 
         .errors-list {
@@ -328,8 +321,8 @@
         .preview-count {
             padding: 7px 11px;
             border-radius: 20px;
-            background: #e7f4ed;
-            color: #26724f;
+            background: #DFF2FB;
+            color: #0E6A94;
             font-size: 11px;
             font-weight: 700;
         }
@@ -349,7 +342,7 @@
 
         .preview-table th {
             padding: 13px;
-            background: #f3f6f6;
+            background: #F6F8FB;
             color: var(--text-muted);
             text-align: left;
             font-size: 10px;
@@ -364,19 +357,19 @@
         }
 
         .preview-table tbody tr:hover {
-            background: #f8faf9;
+            background: #F7FAFD;
         }
 
         .confirm-card {
             margin-top: 22px;
-            border: 1px solid #cce5d6;
-            background: #f5faf6;
+            border: 1px solid #B9DDF2;
+            background: #F2F8FD;
         }
 
         .confirm-card h3 {
             margin: 0 0 8px;
             font-size: 16px;
-            color: #246b4b;
+            color: #0E6A94;
         }
 
         .confirm-card p {
@@ -410,76 +403,47 @@
                 padding: 28px 14px;
             }
         }
-    </style>
-</head>
+    
+/* ===== Rediseño Swapy: formularios de personas ===== */
+.persona-page { max-width: 980px; }
+.persona-header { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.btn-volver-personas {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 10px 16px; border-radius: 10px;
+    background: var(--surface); border: 1px solid var(--line);
+    color: var(--ink); font-weight: 600; font-size: 13.5px; text-decoration: none;
+}
+.btn-volver-personas:hover { border-color: var(--slate); background: var(--slate-soft); }
+.btn-volver-personas svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.persona-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 26px;
+    box-shadow: var(--shadow-card);
+}
+.persona-card input, .persona-card select, .persona-card textarea {
+    background: var(--surface) !important;
+    border: 1px solid var(--line) !important;
+    border-radius: 10px !important;
+    color: var(--text);
+    font-family: inherit;
+}
+.persona-card input:focus, .persona-card select:focus, .persona-card textarea:focus {
+    outline: none !important;
+    border-color: var(--slate) !important;
+    box-shadow: 0 0 0 3px rgba(62, 142, 208, 0.15);
+}
+.persona-page .persona-card { margin: 0 !important; max-width: none !important; }
+.persona-card input[readonly] { background: #F6F8FB !important; color: var(--text-muted); }
+.persona-card h2, .persona-card h3 { font-family: var(--font-display); color: var(--ink); letter-spacing: -0.01em; }
+</style>
+{% endblock %}
 
-<body>
-
-<div class="admin-wrapper">
-
-    <aside class="sidebar">
-
-        <div class="brand-mark">
-            <div class="brand-wordmark">SWAPY<span>.</span></div>
-        </div>
-
-        <p class="role-tag">Panel de administración</p>
-
-        <nav class="sidebar-nav">
-            <ul>
-                <li>
-                    <a href="{% url 'panel_dashboard' %}" class="nav-item">
-                        📊 Inicio
-                    </a>
-                </li>
-                <li>
-                    <a href="{% url 'panel_personas' %}" class="nav-item active">
-                        👥 Personas registradas
-                    </a>
-                </li>
-                <li><span class="nav-item">❓ Preguntas frecuentes</span></li>
-                <li><span class="nav-item">🚩 Denuncias</span></li>
-                <li><span class="nav-item">📦 Solicitudes de entrega</span></li>
-                <li><span class="nav-item">⭐ Usuarios Premium</span></li>
-                <li><span class="nav-item">📈 Reportes</span></li>
-            </ul>
-        </nav>
-
-        <div class="sidebar-footer">
-            <form method="POST" action="{% url 'panel_logout' %}">
-                {% csrf_token %}
-                <button type="submit" class="sidebar-btn sidebar-btn-logout">
-                    Cerrar sesión
-                </button>
-            </form>
-        </div>
-
-    </aside>
-
-    <div class="admin-main">
-
-        <header class="topbar">
-            <div class="topbar-right">
-                <div class="topbar-profile">
-                    <div class="topbar-avatar">
-                        {{ correo|first|upper }}
-                    </div>
-                    <div>
-                        <div class="topbar-profile-role">Administrador</div>
-                        <small>{{ correo }}</small>
-                    </div>
-                </div>
-            </div>
-        </header>
-
-        <main class="main-content-admin">
+{% block contenido %}
             <div class="import-page">
 
-                <a href="{% url 'panel_personas' %}" class="back-link">
-                    ← Volver a personas registradas
-                </a>
-
-                <div class="section-header">
+                <div class="section-header persona-header">
                     <div>
                         <span class="eyebrow">Gestión de usuarios</span>
                         <h1>Importación masiva</h1>
@@ -488,6 +452,10 @@
                             mediante un archivo, de forma rápida y organizada.
                         </p>
                     </div>
+                    <a href="{% url 'panel_personas' %}" class="btn-volver-personas">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+            Volver a personas
+        </a>
                 </div>
 
                 {% if error %}
@@ -720,11 +688,10 @@
                 {% endif %}
 
             </div>
-        </main>
+        
+{% endblock %}
 
-    </div>
-</div>
-
+{% block scripts %}
 <script>
     const inputArchivo = document.getElementById("archivo");
     const zonaCarga = document.getElementById("uploadZone");
@@ -739,7 +706,7 @@
         function mostrarArchivo(archivo) {
             if (!archivo) return;
 
-            archivoSeleccionado.textContent = "✓ Archivo seleccionado: " + archivo.name;
+            archivoSeleccionado.textContent = "Archivo seleccionado: " + archivo.name;
             archivoSeleccionado.classList.add("visible");
         }
 
@@ -767,6 +734,4 @@
         });
     }
 </script>
-
-</body>
-</html>
+{% endblock %}

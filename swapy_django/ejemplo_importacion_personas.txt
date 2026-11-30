@@ -1,0 +1,6 @@
+tipo_documento	numero_documento	primer_nombre	segundo_nombre	primer_apellido	segundo_apellido	username	telefono	correo	rol	estado	contrasena
+CC	1090451201	Carlos	Andres	Ramirez	Lopez	carlos.ramirez	3104567801	carlos.ramirez@swapy.com.co	Empleado	Activo	Empleado123
+CC	1090451202	Laura		Gomez	Diaz	laura.gomez	3104567802	laura.gomez@swapy.com.co	Empleado	Activo	Empleado123
+CE	1090451203	Miguel	Angel	Torres		miguel.torres	3104567803	miguel.torres@swapy.com.co	Empleado	Inactivo	Empleado123
+CC	1090451204	Sofia		Martinez	Ruiz	sofia.admin	3104567804	sofia.martinez@swapy.com.co	Administrador	Activo	Admin12345
+CC	1090451205	Jorge		Castro		jorge.admin	3104567805	jorge.castro@swapy.com.co	Administrador	Activo	Admin12345

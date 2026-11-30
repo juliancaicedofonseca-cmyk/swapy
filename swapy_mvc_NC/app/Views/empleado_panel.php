@@ -25,9 +25,9 @@ $solicitudesEntrega = $solicitudes_entrega ?? [];
         <a href="javascript:void(0);" class="nav-item active" onclick="go('inicio')" id="nav-inicio"><span class="nav-icon">🏠</span> Inicio</a>
 
         <div class="nav-label">Gestión</div>
-        <a href="javascript:void(0);" class="nav-item" onclick="go('intercambios')" id="nav-intercambios"><span class="nav-icon">🔄</span> Reporte Intercambios<span class="nav-badge">12</span></a>
-        <a href="javascript:void(0);" class="nav-item" onclick="go('solicitudes')" id="nav-solicitudes"><span class="nav-icon">🚚</span> Solicitudes de Entrega<span class="nav-badge"><?= count($solicitudesEntrega) ?></span></a>
-        <a href="javascript:void(0);" class="nav-item" onclick="go('denuncias')" id="nav-denuncias"><span class="nav-icon">🚩</span> Denuncias<span class="nav-badge">3</span></a>
+        <a href="javascript:void(0);" class="nav-item" onclick="go('intercambios')" id="nav-intercambios"><span class="nav-icon">🔄</span> Reporte Intercambios</a>
+        <a href="javascript:void(0);" class="nav-item" onclick="go('solicitudes')" id="nav-solicitudes"><span class="nav-icon">🚚</span> Solicitudes de Entrega<?php if (count($solicitudesEntrega) > 0): ?><span class="nav-badge"><?= count($solicitudesEntrega) ?></span><?php endif; ?></a>
+        <a href="javascript:void(0);" class="nav-item" onclick="go('denuncias')" id="nav-denuncias"><span class="nav-icon">🚩</span> Denuncias<?php if (!empty($denuncias)): ?><span class="nav-badge"><?= count($denuncias) ?></span><?php endif; ?></a>
 
         <div class="nav-label">Soporte</div>
         <a href="javascript:void(0);" class="nav-item" onclick="go('errores')" id="nav-errores"><span class="nav-icon">⚠️</span> Errores Frecuentes</a>
@@ -46,7 +46,7 @@ $solicitudesEntrega = $solicitudes_entrega ?? [];
         <div class="topbar-title" id="topbar-title">Inicio <span>/ Dashboard</span></div>
     </div>
     <div class="topbar-right">
-        <div class="topbar-notif" title="Notificaciones">🔔<span class="notif-dot"></span></div>
+        <div class="topbar-notif" title="Notificaciones" data-url="<?= base_url('empleado/notificaciones') ?>">🔔<span class="notif-dot"></span></div>
         <div class="user-chip">
             <div class="user-avatar">JD</div>
             <div>

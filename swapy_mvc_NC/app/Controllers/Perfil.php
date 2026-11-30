@@ -32,14 +32,55 @@ class Perfil extends BaseController
         $usuario['premium'] = $suscripcion
             && (empty($suscripcion['fecha_fin']) || strtotime($suscripcion['fecha_fin']) > time());
 
+        $usuario['premium_fin'] = ($usuario['premium'] && !empty($suscripcion['fecha_fin'])) ? $suscripcion['fecha_fin'] : null;
+        $usuario['premium_plan'] = $usuario['premium'] ? ($suscripcion['plan'] ?? null) : null;
+
+        // Datos de solo lectura para el rediseño del perfil
+        $misProductos = [];
+        $canjes = 0;
+        $categoriasDisponibles = [];
+
+        try {
+            $misProductos = db_connect()->query(
+                "SELECT p.id_producto, p.nombre_producto, p.valor_estimado, p.desc_producto, p.imagen, c.n_categoria
+                 FROM productos p
+                 LEFT JOIN categorias c ON c.id_categoria = p.fk_id_categoria
+                 WHERE p.fk_id_usuario = ? AND COALESCE(p.estado, 'Activo') = 'Activo'
+                 ORDER BY p.id_producto DESC",
+                [(int) $usuarioId]
+            )->getResultArray();
+        } catch (\Throwable $e) {
+            $misProductos = [];
+        }
+
+        try {
+            $fila = db_connect()->query(
+                "SELECT COUNT(*) AS total FROM intercambios
+                 WHERE (id_solicitante = ? OR id_propietario = ?) AND estado_entrega = 'Entregada'",
+                [(int) $usuarioId, (int) $usuarioId]
+            )->getRowArray();
+            $canjes = (int) ($fila['total'] ?? 0);
+        } catch (\Throwable $e) {
+            $canjes = 0;
+        }
+
+        try {
+            $categoriasDisponibles = (new ProductoModel())->obtenerCategorias();
+        } catch (\Throwable $e) {
+            $categoriasDisponibles = [];
+        }
+
         return view('perfil', [
             'usuario' => $usuario,
             'estadisticas' => [
                 'calificacion' => 5.0,
-                'canjes' => 0,
-                'productos' => 0,
+                'canjes' => $canjes,
+                'productos' => count($misProductos),
             ],
             'resenas' => [],
+            'misProductos' => $misProductos,
+            'categoriasDisponibles' => $categoriasDisponibles,
+            'exito' => $session->getFlashdata('exito'),
         ]);
     }
 

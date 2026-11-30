@@ -1,313 +1,370 @@
-
 {% extends "panel/base_admin.html" %}
 
 {% block titulo %}Panel administrativo | Swapy{% endblock %}
 
 {% block inicio_active %}active{% endblock %}
 
+{% block estilos %}
+<style>
+.dash-hero {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 20px 24px;
+    margin-bottom: 20px;
+    border-radius: var(--radius-md);
+    background: var(--ink);
+    color: #E8F1FB;
+}
+.dash-hero::after {
+    content: "";
+    position: absolute;
+    right: -60px;
+    top: -70px;
+    width: 220px;
+    height: 220px;
+    border-radius: 50%;
+    border: 26px solid var(--marigold);
+    opacity: 0.9;
+    pointer-events: none;
+}
+.dash-hero-icon {
+    flex-shrink: 0;
+    width: 46px;
+    height: 46px;
+    border-radius: 12px;
+    background: var(--marigold);
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.dash-hero-icon svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.dash-hero-text { flex: 1; min-width: 0; position: relative; z-index: 1; }
+.dash-hero-text h2 {
+    margin: 0 0 4px;
+    font-family: var(--font-display);
+    font-size: 17px;
+    font-weight: 700;
+    color: #FFFFFF;
+}
+.dash-hero-text p { margin: 0; font-size: 13px; color: rgba(232, 241, 251, 0.75); line-height: 1.5; }
+.dash-hero-text p strong { color: var(--marigold); }
+.dash-hero-btn {
+    position: relative;
+    z-index: 1;
+    flex-shrink: 0;
+    margin-right: 120px;
+    padding: 10px 18px;
+    border-radius: 10px;
+    background: #FFFFFF;
+    color: var(--ink);
+    font-size: 13px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+.dash-hero-btn:hover { background: var(--marigold-soft); }
+
+.dash-kpis {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 20px;
+}
+.dash-kpi { padding: 18px 20px; }
+.dash-kpi-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+.dash-kpi-label { font-size: 13px; font-weight: 600; color: var(--ink); }
+.dash-kpi-ico {
+    width: 32px; height: 32px; border-radius: 9px;
+    display: flex; align-items: center; justify-content: center;
+    background: var(--ink); color: #FFFFFF;
+}
+.dash-kpi-ico.soft { background: var(--slate-soft); color: var(--slate-dark); }
+.dash-kpi-ico.sky { background: var(--marigold); color: var(--ink); }
+.dash-kpi-ico svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.dash-kpi-num {
+    font-family: var(--font-display);
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    line-height: 1.1;
+}
+.dash-kpi-sub { margin-top: 6px; font-size: 12px; color: var(--text-muted); }
+
+.dash-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    gap: 16px;
+    align-items: start;
+}
+.dash-card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 20px 14px;
+}
+.dash-card-head h3 { margin: 0; font-size: 15px; font-weight: 700; color: var(--ink); }
+.dash-link { font-size: 12.5px; font-weight: 700; color: var(--slate); }
+.dash-link:hover { color: var(--slate-dark); }
+
+.dash-table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+.dash-table th {
+    text-align: left;
+    padding: 10px 20px;
+    background: #F6F8FB;
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+}
+.dash-table td { padding: 12px 20px; border-top: 1px solid var(--line); color: var(--text); }
+.dash-table tbody tr:hover { background: #F7FAFD; }
+.dash-prod { display: flex; align-items: center; gap: 12px; font-weight: 600; color: var(--ink); }
+.dash-prod-thumb img { width: 100%; height: 100%; object-fit: contain; border-radius: inherit; }
+.dash-prod-thumb {
+    width: 36px; height: 36px; flex-shrink: 0;
+    border-radius: 9px;
+    background: var(--slate-soft);
+    color: var(--slate-dark);
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--font-display);
+    font-size: 14px; font-weight: 700;
+}
+.dash-muted { color: var(--text-muted); }
+.dash-empty { text-align: center; padding: 34px 20px !important; color: var(--text-muted); }
+
+.dash-roles { padding: 18px 20px 20px; }
+.dash-roles h3 { margin: 0 0 16px; font-size: 15px; font-weight: 700; color: var(--ink); }
+.dash-role { margin-bottom: 14px; }
+.dash-role-top { display: flex; justify-content: space-between; font-size: 12.5px; color: var(--text-muted); margin-bottom: 6px; }
+.dash-role-top strong { color: var(--ink); }
+.dash-bar { height: 7px; border-radius: 999px; background: #EDF2F8; overflow: hidden; }
+.dash-bar span { display: block; height: 100%; border-radius: 999px; background: var(--ink); }
+.dash-bar span.mid { background: var(--slate); }
+.dash-bar span.sky { background: var(--marigold); }
+.dash-roles-foot {
+    display: flex; justify-content: space-between;
+    padding-top: 14px; margin-top: 4px;
+    border-top: 1px solid var(--line);
+    font-size: 12.5px; color: var(--text-muted);
+}
+.dash-roles-foot strong { color: var(--ink); }
+
+@media (max-width: 1100px) {
+    .dash-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .dash-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+    .dash-kpis { grid-template-columns: 1fr; }
+    .dash-hero { flex-direction: column; align-items: flex-start; }
+    .dash-hero-btn { margin-right: 0; }
+    .dash-table th, .dash-table td { padding: 10px 12px; }
+}
+</style>
+{% endblock %}
+
 {% block contenido %}
 
 <div class="section-header">
     <div>
         <span class="eyebrow">Resumen general</span>
-        <h1>Panel administrativo</h1>
-        <p>Estado general y novedades importantes de Swapy.</p>
+        <h1>Hola, Administrador</h1>
+        <p>Así va Swapy hoy.</p>
     </div>
 </div>
 
-<!-- PERSONAS -->
-<section class="dashboard-section">
-    <h2>Personas</h2>
-
-    <div class="stats-grid">
-
-        <article class="stat-card blue">
-            <div class="stat-icon">👥</div>
-            <div class="stat-label">Personas registradas</div>
-            <div class="stat-number">{{ total_usuarios|default:0 }}</div>
-        </article>
-
-        <article class="stat-card green">
-            <div class="stat-icon">✓</div>
-            <div class="stat-label">Usuarios activos</div>
-            <div class="stat-number">{{ usuarios_activos|default:0 }}</div>
-        </article>
-
-        <article class="stat-card red">
-            <div class="stat-icon">!</div>
-            <div class="stat-label">Usuarios inactivos</div>
-            <div class="stat-number">{{ usuarios_inactivos|default:0 }}</div>
-        </article>
-
-        <article class="stat-card amber">
-            <div class="stat-icon">♛</div>
-            <div class="stat-label">Administradores</div>
-            <div class="stat-number">{{ total_administradores|default:0 }}</div>
-        </article>
-
-        <article class="stat-card blue">
-            <div class="stat-icon">💼</div>
-            <div class="stat-label">Empleados</div>
-            <div class="stat-number">{{ total_empleados|default:0 }}</div>
-        </article>
-
-        <article class="stat-card green">
-            <div class="stat-icon">✓</div>
-            <div class="stat-label">Usuarios verificados</div>
-            <div class="stat-number">{{ usuarios_verificados|default:0 }}</div>
-        </article>
-
+<!-- MODERACIÓN AL DÍA -->
+<section class="dash-hero">
+    <div class="dash-hero-icon">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
     </div>
+
+    <div class="dash-hero-text">
+        <h2>Moderación al día</h2>
+        <p>
+            {{ denuncias_pendientes|default:0 }} denuncia{{ denuncias_pendientes|pluralize }} pendiente{{ denuncias_pendientes|pluralize }}
+            · {{ denuncias_en_revision|default:0 }} en revisión
+            · {{ preguntas_pendientes|default:0 }} pregunta{{ preguntas_pendientes|pluralize }} sin responder.
+            {% if solicitudes_pendientes %}
+                Hay <strong>{{ solicitudes_pendientes }} solicitud{{ solicitudes_pendientes|pluralize:"es" }} de entrega</strong> esperando confirmación.
+            {% else %}
+                No hay solicitudes de entrega pendientes.
+            {% endif %}
+        </p>
+    </div>
+
+    {% if denuncias_pendientes %}
+        <a href="{% url 'panel_denuncias' %}" class="dash-hero-btn">Revisar denuncias</a>
+    {% elif preguntas_pendientes %}
+        <a href="{% url 'panel_preguntas' %}" class="dash-hero-btn">Responder preguntas</a>
+    {% else %}
+        <a href="{% url 'panel_solicitudes' %}" class="dash-hero-btn">Revisar solicitudes</a>
+    {% endif %}
 </section>
 
-<!-- PRODUCTOS Y CATEGORÍAS -->
-<section class="dashboard-section">
-    <h2>Productos y categorías</h2>
+<!-- INDICADORES CLAVE -->
+<section class="dash-kpis">
 
-    <div class="stats-grid">
+    <article class="sw-card dash-kpi">
+        <div class="dash-kpi-top">
+            <span class="dash-kpi-label">Personas</span>
+            <span class="dash-kpi-ico">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            </span>
+        </div>
+        <div class="dash-kpi-num">{{ total_usuarios|default:0 }}</div>
+        <div class="dash-kpi-sub">{{ usuarios_activos|default:0 }} activas · {{ usuarios_verificados|default:0 }} verificadas</div>
+    </article>
 
-        <article class="stat-card blue">
-            <div class="stat-icon">📦</div>
-            <div class="stat-label">Productos registrados</div>
-            <div class="stat-number">{{ total_productos|default:0 }}</div>
-        </article>
+    <article class="sw-card dash-kpi">
+        <div class="dash-kpi-top">
+            <span class="dash-kpi-label">Productos</span>
+            <span class="dash-kpi-ico soft">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="13" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+            </span>
+        </div>
+        <div class="dash-kpi-num">{{ total_productos|default:0 }}</div>
+        <div class="dash-kpi-sub">En {{ total_categorias|default:0 }} categorías</div>
+    </article>
 
-        <article class="stat-card green">
-            <div class="stat-icon">🗂️</div>
-            <div class="stat-label">Categorías</div>
-            <div class="stat-number">{{ total_categorias|default:0 }}</div>
-        </article>
+    <article class="sw-card dash-kpi">
+        <div class="dash-kpi-top">
+            <span class="dash-kpi-label">Solicitudes</span>
+            <span class="dash-kpi-ico sky">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+            </span>
+        </div>
+        <div class="dash-kpi-num">{{ total_solicitudes|default:0 }}</div>
+        <div class="dash-kpi-sub">{{ solicitudes_pendientes|default:0 }} pendientes · {{ solicitudes_hoy|default:0 }} hoy</div>
+    </article>
 
-        <article class="stat-card amber">
-            <div class="stat-icon">💰</div>
-            <div class="stat-label">Valor estimado de productos</div>
-            <div class="stat-number">
-                ${{ valor_total_estimado|default:0 }}
-            </div>
-        </article>
+    <article class="sw-card dash-kpi">
+        <div class="dash-kpi-top">
+            <span class="dash-kpi-label">Valor en productos</span>
+            <span class="dash-kpi-ico">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><line x1="4" y1="20" x2="20" y2="20"/><line x1="7" y1="16" x2="7" y2="11"/><line x1="12" y1="16" x2="12" y2="6"/><line x1="17" y1="16" x2="17" y2="9"/></svg>
+            </span>
+        </div>
+        <div class="dash-kpi-num">${{ valor_total_productos|default:0|floatformat:"0g" }}</div>
+        <div class="dash-kpi-sub">Suma del valor estimado</div>
+    </article>
 
-    </div>
 </section>
 
-<!-- SOLICITUDES -->
-<section class="dashboard-section">
-    <h2>Solicitudes de entrega</h2>
+<!-- ÚLTIMAS SOLICITUDES + PERSONAS POR ROL -->
+<div class="dash-grid">
 
-    <div class="stats-grid">
-
-        <article class="stat-card blue">
-            <div class="stat-icon">📋</div>
-            <div class="stat-label">Solicitudes totales</div>
-            <div class="stat-number">{{ total_solicitudes|default:0 }}</div>
-        </article>
-
-        <article class="stat-card green">
-            <div class="stat-icon">🆕</div>
-            <div class="stat-label">Solicitudes de hoy</div>
-            <div class="stat-number">{{ solicitudes_hoy|default:0 }}</div>
-        </article>
-
-        <article class="stat-card amber">
-            <div class="stat-icon">⏳</div>
-            <div class="stat-label">Pendientes o en curso</div>
-            <div class="stat-number">{{ solicitudes_pendientes|default:0 }}</div>
-        </article>
-
-    </div>
-</section>
-
-<!-- DENUNCIAS Y PREGUNTAS -->
-<section class="dashboard-section">
-    <h2>Elementos que requieren atención</h2>
-
-    <div class="stats-grid">
-
-        <article class="stat-card red">
-            <div class="stat-icon">⚠️</div>
-            <div class="stat-label">Denuncias pendientes</div>
-            <div class="stat-number">{{ denuncias_pendientes|default:0 }}</div>
-        </article>
-
-        <article class="stat-card amber">
-            <div class="stat-icon">🔎</div>
-            <div class="stat-label">Denuncias en revisión</div>
-            <div class="stat-number">{{ denuncias_revision|default:0 }}</div>
-        </article>
-
-        <article class="stat-card blue">
-            <div class="stat-icon">❓</div>
-            <div class="stat-label">Preguntas pendientes</div>
-            <div class="stat-number">{{ preguntas_pendientes|default:0 }}</div>
-        </article>
-
-    </div>
-</section>
-
-<!-- ÚLTIMAS SOLICITUDES -->
-<section class="dashboard-section">
-    <div class="section-header">
-        <div>
-            <span class="eyebrow">Actividad reciente</span>
-            <h2>Últimas solicitudes</h2>
+    <section class="sw-card" style="overflow:hidden;">
+        <div class="dash-card-head">
+            <h3>Últimas solicitudes</h3>
+            <a href="{% url 'panel_solicitudes' %}" class="dash-link">Ver todas →</a>
         </div>
 
-        <a href="{% url 'panel_solicitudes' %}" class="dashboard-link">
-            Ver todas
-        </a>
-    </div>
+        <div style="overflow-x:auto;">
+            <table class="dash-table">
+                <thead>
+                    <tr>
+                        <th>Producto</th>
+                        <th>Solicitante</th>
+                        <th>Fecha</th>
+                        <th>Estado</th>
+                    </tr>
+                </thead>
 
-    <div class="dashboard-table-container">
-        <table class="dashboard-table">
-            <thead>
-                <tr>
-                    <th>Producto</th>
-                    <th>Solicitante</th>
-                    <th>Fecha</th>
-                    <th>Estado</th>
-                </tr>
-            </thead>
+                <tbody>
+                    {% for solicitud in ultimas_solicitudes %}
+                    <tr>
+                        <td>
+                            <div class="dash-prod">
+                                <span class="dash-prod-thumb">{% if solicitud.imagen_producto and php_img_base %}<img src="{{ php_img_base }}{{ solicitud.imagen_producto }}" alt="" loading="lazy" onerror="this.replaceWith(document.createTextNode('{{ solicitud.nombre_producto|default:"?"|first|upper|escapejs }}'))">{% else %}{{ solicitud.nombre_producto|default:"?"|first|upper }}{% endif %}</span>
+                                {{ solicitud.nombre_producto|default:"Sin producto" }}
+                            </div>
+                        </td>
+                        <td class="dash-muted">{{ solicitud.nombre_solicitante|default:"Sin solicitante" }}</td>
+                        <td class="dash-muted">{{ solicitud.creado_en|date:"d/m/Y H:i" }}</td>
+                        <td>
+                            {% with estado=solicitud.estado_entrega %}
+                                {% if estado == "Pendiente" %}
+                                    <span class="sw-pill warn">Pendiente</span>
+                                {% elif estado == "Aceptada" %}
+                                    <span class="sw-pill">Aceptada</span>
+                                {% elif estado == "En_ruta" %}
+                                    <span class="sw-pill sky">En ruta</span>
+                                {% elif estado == "Entregada" %}
+                                    <span class="sw-pill ok">Entregada</span>
+                                {% else %}
+                                    <span class="sw-pill" style="background:#EDF2F8;color:var(--text-muted);">{{ estado|default:"Sin estado" }}</span>
+                                {% endif %}
+                            {% endwith %}
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="4" class="dash-empty">
+                            Aún no hay solicitudes de entrega registradas.
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </section>
 
-            <tbody>
-                {% for solicitud in ultimas_solicitudes %}
-                <tr>
-                    <td>
-                        {{ solicitud.producto|default:"Sin producto" }}
-                    </td>
-                    <td>
-                        {{ solicitud.solicitante|default:"Sin solicitante" }}
-                    </td>
-                    <td>
-                        {{ solicitud.fecha|date:"d/m/Y H:i" }}
-                    </td>
-                    <td>
-                        <span class="dashboard-status">
-                            {{ solicitud.estado|default:"Sin estado" }}
-                        </span>
-                    </td>
-                </tr>
-                {% empty %}
-                <tr>
-                    <td colspan="4" class="dashboard-empty">
-                        No hay solicitudes registradas.
-                    </td>
-                </tr>
-                {% endfor %}
-            </tbody>
-        </table>
-    </div>
-</section>
+    <section class="sw-card dash-roles">
+        <h3>Personas por rol</h3>
 
-<!-- ACCESOS DIRECTOS -->
-<section class="dashboard-section">
-    <h2>Accesos directos</h2>
+        {% with total=total_usuarios|default:0 admins=total_administradores|default:0 emps=total_empleados|default:0 %}
+            <div class="dash-role">
+                <div class="dash-role-top">
+                    <span>Clientes</span>
+                    <strong id="dashClientes">{{ total }}</strong>
+                </div>
+                <div class="dash-bar"><span id="dashClientesBar" style="width:0%"></span></div>
+            </div>
 
-    <div class="dashboard-shortcuts">
+            <div class="dash-role">
+                <div class="dash-role-top">
+                    <span>Empleados</span>
+                    <strong>{{ emps }}</strong>
+                </div>
+                <div class="dash-bar"><span class="mid" style="width:{% if total %}{% widthratio emps total 100 %}{% else %}0{% endif %}%"></span></div>
+            </div>
 
-        <a href="{% url 'panel_personas' %}" class="dashboard-shortcut">
-            👥 Personas registradas
-        </a>
+            <div class="dash-role">
+                <div class="dash-role-top">
+                    <span>Administradores</span>
+                    <strong>{{ admins }}</strong>
+                </div>
+                <div class="dash-bar"><span class="sky" style="width:{% if total %}{% widthratio admins total 100 %}{% else %}0{% endif %}%"></span></div>
+            </div>
 
-        <a href="{% url 'panel_solicitudes' %}" class="dashboard-shortcut">
-            📦 Solicitudes de entrega
-        </a>
+            <div class="dash-roles-foot">
+                <span>Verificados</span>
+                <strong>{{ usuarios_verificados|default:0 }} de {{ total }}</strong>
+            </div>
 
-        <a href="{% url 'panel_denuncias' %}" class="dashboard-shortcut">
-            ⚠️ Denuncias
-        </a>
+            <span id="dashRolesData" hidden data-total="{{ total }}" data-admins="{{ admins }}" data-emps="{{ emps }}"></span>
+        {% endwith %}
+    </section>
 
-        <a href="{% url 'panel_preguntas' %}" class="dashboard-shortcut">
-            ❓ Preguntas
-        </a>
+</div>
 
-        <a href="{% url 'panel_reportes' %}" class="dashboard-shortcut">
-            📊 Reportes
-        </a>
+{% endblock %}
 
-    </div>
-</section>
-
-<style>
-.dashboard-section {
-    margin-top: 30px;
-}
-
-.dashboard-section h2 {
-    margin-bottom: 18px;
-    font-size: 20px;
-}
-
-.dashboard-table-container {
-    width: 100%;
-    overflow-x: auto;
-    background: white;
-    border-radius: 12px;
-}
-
-.dashboard-table {
-    width: 100%;
-    border-collapse: collapse;
-}
-
-.dashboard-table th,
-.dashboard-table td {
-    padding: 14px 16px;
-    text-align: left;
-    border-bottom: 1px solid #eeeeee;
-}
-
-.dashboard-table th {
-    font-weight: 600;
-    color: #555;
-}
-
-.dashboard-status {
-    display: inline-block;
-    padding: 5px 10px;
-    border-radius: 20px;
-    background: #eef3ff;
-    font-size: 12px;
-}
-
-.dashboard-empty {
-    text-align: center !important;
-    color: #777;
-    padding: 25px !important;
-}
-
-.dashboard-link {
-    color: #2563eb;
-    text-decoration: none;
-    font-weight: 600;
-}
-
-.dashboard-shortcuts {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-    gap: 14px;
-}
-
-.dashboard-shortcut {
-    padding: 18px;
-    background: white;
-    border: 1px solid #e5e7eb;
-    border-radius: 12px;
-    color: #333;
-    text-decoration: none;
-    transition: 0.2s;
-}
-
-.dashboard-shortcut:hover {
-    border-color: #2563eb;
-    transform: translateY(-2px);
-}
-
-@media (max-width: 600px) {
-    .dashboard-table th,
-    .dashboard-table td {
-        padding: 10px;
-        font-size: 13px;
-    }
-}
-</style>
-
+{% block scripts %}
+<script>
+// Clientes = total - administradores - empleados (la vista no envía este dato directo)
+(function () {
+    var d = document.getElementById("dashRolesData");
+    if (!d) return;
+    var total = parseInt(d.dataset.total, 10) || 0;
+    var clientes = Math.max(0, total - (parseInt(d.dataset.admins, 10) || 0) - (parseInt(d.dataset.emps, 10) || 0));
+    document.getElementById("dashClientes").textContent = clientes;
+    document.getElementById("dashClientesBar").style.width = (total ? Math.round(clientes * 100 / total) : 0) + "%";
+})();
+</script>
 {% endblock %}

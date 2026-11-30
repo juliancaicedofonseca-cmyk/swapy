@@ -23,7 +23,63 @@ class ProductoController extends BaseController
             return $this->filtrar();
         }
 
+        if ($accion === 'eliminar') {
+            return $this->eliminar($session);
+        }
+
         return redirect()->to(base_url());
+    }
+
+    // Eliminar un producto publicado por el propio usuario
+    private function eliminar($session)
+    {
+        $idUsuario = (int) $session->get('id_usuario');
+
+        if (!$session->get('isLoggedIn') || $idUsuario <= 0) {
+            return $this->response->setJSON(['ok' => false, 'error' => 'Debes iniciar sesión']);
+        }
+
+        if (strtoupper($this->request->getMethod()) !== 'POST') {
+            return $this->response->setJSON(['ok' => false, 'error' => 'Método no permitido']);
+        }
+
+        $idProducto = (int) $this->request->getPost('id_producto');
+        if ($idProducto <= 0) {
+            return $this->response->setJSON(['ok' => false, 'error' => 'Producto no válido']);
+        }
+
+        $db = \Config\Database::connect();
+
+        $producto = $db->table('productos')
+            ->where('id_producto', $idProducto)
+            ->where('fk_id_usuario', $idUsuario)
+            ->get()
+            ->getRowArray();
+
+        if (!$producto) {
+            return $this->response->setJSON(['ok' => false, 'error' => 'No puedes eliminar este producto']);
+        }
+
+        // No se elimina si tiene un intercambio en curso
+        $enCurso = $db->query(
+            "SELECT COUNT(*) AS total FROM intercambios
+             WHERE id_producto = ?
+               AND COALESCE(estado_entrega, 'Pendiente') IN ('Pendiente', 'Aceptada', 'En_ruta')",
+            [$idProducto]
+        )->getRow();
+
+        if ($enCurso && (int) $enCurso->total > 0) {
+            return $this->response->setJSON([
+                'ok' => false,
+                'error' => 'Este producto tiene un intercambio en curso y no se puede eliminar todavía.',
+            ]);
+        }
+
+        if (!$db->table('productos')->where('id_producto', $idProducto)->where('fk_id_usuario', $idUsuario)->delete()) {
+            return $this->response->setJSON(['ok' => false, 'error' => 'No se pudo eliminar el producto']);
+        }
+
+        return $this->response->setJSON(['ok' => true]);
     }
 
     private function guardar($session)
@@ -96,8 +152,8 @@ class ProductoController extends BaseController
 
         // Insertar producto
         $ok = $db->query(
-            "INSERT INTO productos (id_producto, nombre_producto, valor_estimado, desc_producto, imagen, fk_id_categoria, fk_cod_impulso, fk_id_doc, fk_id_usuario) 
-             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
+            "INSERT INTO productos (id_producto, nombre_producto, valor_estimado, desc_producto, imagen, fk_id_categoria, fk_id_doc, fk_id_usuario)
+             VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
             [
                 $nuevoId,
                 $nombre,
@@ -105,7 +161,6 @@ class ProductoController extends BaseController
                 $descripcion,
                 $rutaImagen,
                 $categoria,
-                null,
                 1,
                 (int)$idUsuario
             ]

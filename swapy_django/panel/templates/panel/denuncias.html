@@ -1,200 +1,131 @@
-
 {% extends "panel/base_admin.html" %}
 
-{% block titulo %}Denuncias | Swapy{% endblock %}
+{% block titulo %}Denuncias de usuarios | Swapy{% endblock %}
 
 {% block denuncias_active %}active{% endblock %}
 
 {% block estilos %}
 <style>
-    .denuncias-page .stats-grid {
+    /* ===== Diseño compartido Preguntas / Denuncias ===== */
+    .mod-page .section-header { margin-bottom: 22px; }
+
+    .mod-tabs {
         display: grid;
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-        gap: 16px;
-        margin-bottom: 25px;
+        grid-template-columns: repeat(var(--tabs, 4), minmax(0, 1fr));
+        gap: 14px;
+        margin-bottom: 18px;
     }
 
-    .denuncia-stat {
-        background: white;
-        padding: 20px;
-        border-radius: 12px;
-        border-left: 4px solid #0d6efd;
-        box-shadow: 0 3px 12px #00000008;
+    .mod-tab {
+        display: block;
+        background: var(--surface);
+        border: 1.5px solid var(--line);
+        border-radius: var(--radius-md);
+        padding: 16px 18px;
+        box-shadow: var(--shadow-card);
+        transition: border-color .15s ease, transform .15s ease;
     }
 
-    .denuncia-stat.orange { border-color: #fd7e14; }
-    .denuncia-stat.green { border-color: #198754; }
-    .denuncia-stat.red { border-color: #dc3545; }
+    .mod-tab:hover { border-color: var(--slate); transform: translateY(-1px); }
 
-    .denuncias-page .stat-label {
-        color: #6c757d;
-        font-size: 13px;
+    .mod-tab.active {
+        border-color: var(--ink);
+        box-shadow: 0 0 0 1px var(--ink), var(--shadow-card);
     }
 
-    .denuncias-page .stat-number {
-        font-size: 27px;
+    .mod-tab .sw-dot { margin-bottom: 8px; }
+
+    .mod-tab-label {
+        display: block;
+        font-size: 12.5px;
+        font-weight: 600;
+        color: var(--ink);
+    }
+
+    .mod-tab-number {
+        display: block;
+        font-family: var(--font-display);
+        font-size: 24px;
         font-weight: 700;
-        margin-top: 7px;
+        color: var(--ink);
+        margin-top: 4px;
     }
 
-    .table-container {
-        background: white;
-        padding: 22px;
-        border-radius: 12px;
-        box-shadow: 0 3px 12px #00000008;
-    }
-
-    .table-toolbar {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 10px;
-        margin-bottom: 20px;
-    }
-
-    .filter-btn {
-        background: #e9ecef;
-        color: #495057;
-        padding: 9px 15px;
-        border-radius: 8px;
-        text-decoration: none;
-        font-size: 13px;
-        font-weight: 700;
-        transition: 0.2s;
-    }
-
-    .filter-btn:hover { background: #dce2e8; }
-
-    .filter-btn.active {
-        background: #16865d;
-        color: white;
-    }
-
-    .denuncias-list {
-        display: flex;
-        flex-direction: column;
-        gap: 16px;
-    }
-
-    .denuncia-item {
-        border: 1px solid #e9ecef;
-        border-radius: 12px;
+    .mod-panel {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: var(--radius-md);
+        box-shadow: var(--shadow-card);
         padding: 20px;
-        background: #f8f9fa;
     }
 
-    .denuncia-header {
+    .mod-list { display: flex; flex-direction: column; gap: 14px; }
+
+    .mod-item {
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 18px 20px;
+        background: #FAFCFE;
+    }
+
+    .mod-item-header {
         display: flex;
         justify-content: space-between;
         align-items: flex-start;
         gap: 15px;
-        margin-bottom: 16px;
+        margin-bottom: 12px;
     }
 
-    .denuncia-info h4 {
-        font-size: 16px;
-        margin-bottom: 8px;
+    .mod-item-header h4 {
+        margin: 0 0 6px;
+        font-size: 15px;
+        color: var(--ink);
     }
 
-    .denuncia-usuario {
-        font-size: 13px;
-        color: #6c757d;
-        margin-bottom: 4px;
-    }
+    .mod-meta { font-size: 12.5px; color: var(--text-muted); margin: 0 0 2px; }
+    .mod-date { font-size: 12px; color: var(--text-faint); margin: 4px 0 0; }
 
-    .denuncia-fecha {
-        font-size: 12px;
-        color: #adb5bd;
-        margin-top: 5px;
-    }
+    .mod-label { margin: 12px 0 0; font-size: 12px; font-weight: 700; color: var(--ink); }
 
-    .denuncia-badge {
-        padding: 6px 10px;
-        border-radius: 20px;
-        font-size: 11px;
-        font-weight: 700;
-        white-space: nowrap;
-    }
-
-    .badge-pending {
-        background: #ffc107;
-        color: #212529;
-    }
-
-    .badge-warning {
-        background: #fd7e14;
-        color: white;
-    }
-
-    .badge-success {
-        background: #198754;
-        color: white;
-    }
-
-    .badge-danger {
-        background: #dc3545;
-        color: white;
-    }
-
-    .denuncia-body { margin: 16px 0; }
-
-    .denuncia-text {
-        color: #5a6c7d;
-        font-size: 14px;
+    .mod-text {
+        color: var(--text);
+        font-size: 13.5px;
         line-height: 1.6;
-        margin-top: 8px;
-        background: white;
-        padding: 12px;
-        border-radius: 8px;
+        margin: 6px 0 0;
+        background: #FFF;
+        border: 1px solid var(--line);
+        padding: 12px 14px;
+        border-radius: 10px;
         white-space: pre-wrap;
         overflow-wrap: anywhere;
     }
 
-    .btn-action {
-        background: #16865d;
-        color: white;
+    .mod-text.answer { background: var(--slate-soft); border-color: transparent; }
+
+    .btn-respond {
+        margin-top: 14px;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: var(--ink);
+        color: #FFF;
         border: none;
         padding: 10px 16px;
-        border-radius: 8px;
-        cursor: pointer;
-        font-weight: 600;
-        font-family: inherit;
-        transition: 0.2s;
+        border-radius: 10px;
+        font-weight: 700;
+        font-size: 13px;
     }
 
-    .btn-action:hover { background: #116b49; }
+    .btn-respond:hover { background: var(--ink-soft); }
 
-    .empty-state {
-        text-align: center;
-        padding: 55px 15px;
-        color: #6c757d;
-    }
+    .mod-page .empty-state { padding: 46px 20px; }
 
-    .empty-icon {
-        font-size: 35px;
-        margin-bottom: 12px;
-    }
+    .mod-page .alert-success { background: var(--leaf-soft); color: var(--leaf-dark); }
 
-    .alert {
-        padding: 13px 16px;
-        margin-bottom: 20px;
-        border-radius: 8px;
-        font-size: 14px;
-    }
-
-    .alert-success {
-        background: #d1e7dd;
-        color: #0f5132;
-    }
-
-    .alert-error {
-        background: #f8d7da;
-        color: #842029;
-    }
-
-    .modal-overlay {
+    /* Modal (vive fuera de .mod-page) */
+    #modal-resolucion-denuncia {
         position: fixed;
         inset: 0;
-        background: rgba(0, 0, 0, 0.55);
         display: none;
         align-items: center;
         justify-content: center;
@@ -202,85 +133,37 @@
         z-index: 1000;
     }
 
-    .modal-content {
-        background: white;
-        width: 100%;
-        max-width: 550px;
-        border-radius: 14px;
-        overflow: hidden;
-        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
-    }
+    #modal-resolucion-denuncia .modal-content { max-width: 550px; }
 
-    .modal-header {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        padding: 20px;
-        border-bottom: 1px solid #eee;
-    }
-
-    .modal-header h2 { font-size: 20px; }
-
-    .close-btn {
-        border: none;
-        background: none;
-        font-size: 20px;
-        cursor: pointer;
-        color: #555;
-    }
-
-    .modal-body { padding: 22px; }
-
-    .form-group { margin-bottom: 18px; }
-
-    .form-group label {
-        display: block;
-        font-weight: 700;
-        font-size: 13px;
-        margin-bottom: 8px;
-    }
-
-    .form-group select,
-    .form-group textarea {
+    #modal-resolucion-denuncia .form-group select,
+    #modal-resolucion-denuncia .form-group textarea {
         width: 100%;
         padding: 12px;
-        border: 1px solid #ced4da;
-        border-radius: 8px;
+        border: 1px solid var(--line-strong);
+        border-radius: 10px;
         font: inherit;
+        background: #FFF;
     }
 
-    .form-group select:focus,
-    .form-group textarea:focus {
+    #modal-resolucion-denuncia .form-group textarea { resize: vertical; }
+
+    #modal-resolucion-denuncia .form-group select:focus,
+    #modal-resolucion-denuncia .form-group textarea:focus {
         outline: none;
-        border-color: #16865d;
+        border-color: var(--slate);
+        box-shadow: 0 0 0 3px rgba(62, 142, 208, .15);
     }
 
-    .save-btn {
-        width: 100%;
-        padding: 13px;
-        border: none;
-        border-radius: 8px;
-        background: #16865d;
-        color: white;
-        font-weight: 700;
-        cursor: pointer;
-        font-family: inherit;
+    #modal-resolucion-denuncia .save-btn { padding: 13px; }
+
+    @media (max-width: 950px) {
+        .mod-tabs { grid-template-columns: repeat(2, 1fr); }
     }
 
-    .save-btn:hover { background: #116b49; }
-
-    @media(max-width: 900px) {
-        .denuncias-page .stats-grid {
-            grid-template-columns: repeat(2, 1fr);
-        }
-    }
-
-    @media(max-width: 600px) {
-        .denuncia-header {
-            flex-direction: column;
-        }
-
-        .table-container { padding: 15px; }
+    @media (max-width: 600px) {
+        .mod-tabs { grid-template-columns: 1fr; }
+        .mod-item-header { flex-direction: column; }
+        .mod-panel { padding: 14px; }
     }
 </style>
 {% endblock %}
@@ -288,18 +171,19 @@
 
 {% block contenido %}
 
-<div class="denuncias-page">
+<div class="mod-page denuncias-page">
 
     <div class="section-header">
         <div>
             <span class="eyebrow">Moderación</span>
-            <h1>Denuncias de Usuarios</h1>
+            <h1>Denuncias de usuarios</h1>
+            <p>Revisa reportes de publicaciones o personas.</p>
         </div>
     </div>
 
     {% if mensaje == "respondida" %}
         <div class="alert alert-success">
-            ✅ Denuncia procesada correctamente.
+            Denuncia procesada correctamente.
         </div>
     {% elif request.GET.error %}
         <div class="alert alert-error">
@@ -308,140 +192,91 @@
         </div>
     {% endif %}
 
-    <!-- ESTADÍSTICAS -->
-    <section class="stats-grid">
+    <!-- Contadores que también funcionan como pestañas -->
+    <nav class="mod-tabs" style="--tabs: 4;" aria-label="Filtrar denuncias por estado">
 
-        <article class="denuncia-stat">
-            <div class="stat-label">Pendientes</div>
-            <div class="stat-number">{{ total_pendientes }}</div>
-        </article>
+        <a href="{% url 'panel_denuncias' %}?filtro=pendiente"
+           class="mod-tab {% if filtro == 'pendiente' %}active{% endif %}">
+            <span class="sw-dot"></span>
+            <span class="mod-tab-label">Pendientes</span>
+            <span class="mod-tab-number">{{ total_pendientes }}</span>
+        </a>
 
-        <article class="denuncia-stat orange">
-            <div class="stat-label">En revisión</div>
-            <div class="stat-number">{{ total_revision }}</div>
-        </article>
+        <a href="{% url 'panel_denuncias' %}?filtro=en_revision"
+           class="mod-tab {% if filtro == 'en_revision' %}active{% endif %}">
+            <span class="sw-dot warn"></span>
+            <span class="mod-tab-label">En revisión</span>
+            <span class="mod-tab-number">{{ total_revision }}</span>
+        </a>
 
-        <article class="denuncia-stat green">
-            <div class="stat-label">Resueltas</div>
-            <div class="stat-number">{{ total_resueltas }}</div>
-        </article>
+        <a href="{% url 'panel_denuncias' %}?filtro=resuelta"
+           class="mod-tab {% if filtro == 'resuelta' %}active{% endif %}">
+            <span class="sw-dot ok"></span>
+            <span class="mod-tab-label">Resueltas</span>
+            <span class="mod-tab-number">{{ total_resueltas }}</span>
+        </a>
 
-        <article class="denuncia-stat red">
-            <div class="stat-label">Rechazadas</div>
-            <div class="stat-number">{{ total_rechazadas }}</div>
-        </article>
+        <a href="{% url 'panel_denuncias' %}?filtro=rechazada"
+           class="mod-tab {% if filtro == 'rechazada' %}active{% endif %}">
+            <span class="sw-dot bad"></span>
+            <span class="mod-tab-label">Rechazadas</span>
+            <span class="mod-tab-number">{{ total_rechazadas }}</span>
+        </a>
 
-    </section>
+    </nav>
 
-    <!-- LISTADO Y FILTROS -->
-    <section class="table-container">
-
-        <div class="table-toolbar">
-
-            <a href="{% url 'panel_denuncias' %}?filtro=pendiente"
-               class="filter-btn {% if filtro == 'pendiente' %}active{% endif %}">
-                Pendientes
-            </a>
-
-            <a href="{% url 'panel_denuncias' %}?filtro=en_revision"
-               class="filter-btn {% if filtro == 'en_revision' %}active{% endif %}">
-                En revisión
-            </a>
-
-            <a href="{% url 'panel_denuncias' %}?filtro=resuelta"
-               class="filter-btn {% if filtro == 'resuelta' %}active{% endif %}">
-                Resueltas
-            </a>
-
-            <a href="{% url 'panel_denuncias' %}?filtro=rechazada"
-               class="filter-btn {% if filtro == 'rechazada' %}active{% endif %}">
-                Rechazadas
-            </a>
-
-        </div>
+    <section class="mod-panel">
 
         {% if denuncias %}
 
-            <div class="denuncias-list">
+            <div class="mod-list">
 
                 {% for denuncia in denuncias %}
 
-                    <article class="denuncia-item">
+                    <article class="mod-item">
 
-                        <div class="denuncia-header">
+                        <div class="mod-item-header">
 
-                            <div class="denuncia-info">
+                            <div>
+                                <h4>{{ denuncia.tipo_denuncia|title }}</h4>
 
-                                <h4>
-                                    🚩 {{ denuncia.tipo_denuncia|title }}
-                                </h4>
-
-                                <p class="denuncia-usuario">
-                                    Por:
-                                    {{ denuncia.id_usuario_denunciante.correo }}
+                                <p class="mod-meta">
+                                    Por: {{ denuncia.id_usuario_denunciante.correo }}
                                 </p>
 
                                 {% if denuncia.id_usuario_denunciado %}
-                                    <p class="denuncia-usuario">
-                                        Contra:
-                                        {{ denuncia.id_usuario_denunciado.correo }}
+                                    <p class="mod-meta">
+                                        Contra: {{ denuncia.id_usuario_denunciado.correo }}
                                     </p>
                                 {% endif %}
 
-                                <p class="denuncia-fecha">
+                                <p class="mod-date">
                                     {{ denuncia.fecha_creacion|date:"d/m/Y H:i" }}
                                 </p>
-
                             </div>
 
-                            <span class="denuncia-badge
-                                {% if denuncia.estado == 'pendiente' %}
-                                    badge-pending
-                                {% elif denuncia.estado == 'en_revision' %}
-                                    badge-warning
-                                {% elif denuncia.estado == 'resuelta' %}
-                                    badge-success
-                                {% else %}
-                                    badge-danger
-                                {% endif %}">
-                                {{ denuncia.estado|title }}
+                            <span class="sw-pill {% if denuncia.estado == 'pendiente' %}{% elif denuncia.estado == 'en_revision' %}warn{% elif denuncia.estado == 'resuelta' %}ok{% else %}bad{% endif %}">
+                                <span class="sw-dot {% if denuncia.estado == 'pendiente' %}{% elif denuncia.estado == 'en_revision' %}warn{% elif denuncia.estado == 'resuelta' %}ok{% else %}bad{% endif %}"></span>
+                                {% if denuncia.estado == 'en_revision' %}En revisión{% else %}{{ denuncia.estado|title }}{% endif %}
                             </span>
 
                         </div>
 
-                        <div class="denuncia-body">
+                        <p class="mod-label">Descripción</p>
+                        <p class="mod-text">{{ denuncia.descripcion }}</p>
 
-                            <p>
-                                <strong>Descripción:</strong>
-                            </p>
-
-                            <p class="denuncia-text">
-                                {{ denuncia.descripcion }}
-                            </p>
-
-                            {% if denuncia.respuesta %}
-
-                                <p style="margin-top:16px;">
-                                    <strong>Resolución:</strong>
-                                </p>
-
-                                <p class="denuncia-text">
-                                    {{ denuncia.respuesta }}
-                                </p>
-
-                            {% endif %}
-
-                        </div>
+                        {% if denuncia.respuesta %}
+                            <p class="mod-label">Resolución</p>
+                            <p class="mod-text answer">{{ denuncia.respuesta }}</p>
+                        {% endif %}
 
                         {% if denuncia.estado != "resuelta" and denuncia.estado != "rechazada" %}
 
                             <button
                                 type="button"
-                                class="btn-action"
+                                class="btn-respond"
                                 onclick="abrirModalResolucion('{{ denuncia.id_denuncia }}')">
-
-                                ✅ Procesar denuncia
-
+                                Procesar denuncia
                             </button>
 
                         {% endif %}
@@ -455,8 +290,22 @@
         {% else %}
 
             <div class="empty-state">
-                <div class="empty-icon">✨</div>
-                <p>No hay denuncias en esta categoría.</p>
+                <div class="empty-icon">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                </div>
+                {% if filtro == 'pendiente' %}
+                    <h3>Sin denuncias pendientes</h3>
+                    <p>Cuando alguien reporte una publicación o a otra persona, aparecerá aquí para que la revises.</p>
+                {% elif filtro == 'en_revision' %}
+                    <h3>Sin denuncias en revisión</h3>
+                    <p>Las denuncias que marques como "en revisión" quedarán aquí hasta que las resuelvas.</p>
+                {% elif filtro == 'resuelta' %}
+                    <h3>Sin denuncias resueltas</h3>
+                    <p>Aquí verás las denuncias resueltas junto con sus notas de resolución.</p>
+                {% else %}
+                    <h3>Sin denuncias rechazadas</h3>
+                    <p>Aquí verás las denuncias que fueron rechazadas.</p>
+                {% endif %}
             </div>
 
         {% endif %}
@@ -511,15 +360,15 @@
                         required>
 
                         <option value="resuelta">
-                            ✅ Resuelta
+                            Resuelta
                         </option>
 
                         <option value="rechazada">
-                            ❌ Rechazada
+                            Rechazada
                         </option>
 
                         <option value="en_revision">
-                            🔍 Mantener en revisión
+                            Mantener en revisión
                         </option>
 
                     </select>
@@ -542,7 +391,7 @@
                 </div>
 
                 <button type="submit" class="save-btn">
-                    💾 Guardar resolución
+                    Guardar resolución
                 </button>
 
             </form>

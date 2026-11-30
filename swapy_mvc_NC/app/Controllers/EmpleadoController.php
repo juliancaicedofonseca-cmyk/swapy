@@ -117,6 +117,64 @@ class EmpleadoController extends BaseController
         return view('empleado_panel', $data); 
     }
 
+    // Notificaciones del panel: solicitudes de entrega y denuncias pendientes (JSON)
+    public function notificaciones()
+    {
+        $session = \Config\Services::session();
+
+        if (!$session->get('isLoggedIn') || $session->get('rol') !== 'Empleado') {
+            return $this->response->setStatusCode(401)->setJSON(['ok' => false, 'error' => 'No autenticado']);
+        }
+
+        $db = \Config\Database::connect();
+        $items = [];
+
+        $solicitudes = $db->query("
+            SELECT i.id_intercambio, i.creado_en, p.nombre_producto,
+                   COALESCE(NULLIF(us.username, ''), us.correo) AS solicitante
+            FROM intercambios i
+            LEFT JOIN productos p ON p.id_producto = i.id_producto
+            LEFT JOIN usuario us ON us.id_usuario = i.id_solicitante
+            WHERE i.estado = 'pendiente'
+            ORDER BY i.creado_en DESC
+            LIMIT 30
+        ")->getResultArray();
+
+        foreach ($solicitudes as $s) {
+            $items[] = [
+                'id'      => 'sol-' . $s['id_intercambio'],
+                'tipo'    => 'solicitud',
+                'titulo'  => 'Nueva solicitud de entrega',
+                'detalle' => ($s['nombre_producto'] ?: 'Producto') . ' · solicitada por ' . ($s['solicitante'] ?: 'un usuario'),
+                'fecha'   => (string) $s['creado_en'],
+                'seccion' => 'solicitudes',
+            ];
+        }
+
+        $denuncias = $db->query("
+            SELECT id_denuncia, tipo_denuncia, fecha_creacion
+            FROM usuario_denuncias
+            WHERE estado = 'pendiente'
+            ORDER BY fecha_creacion DESC
+            LIMIT 30
+        ")->getResultArray();
+
+        foreach ($denuncias as $d) {
+            $items[] = [
+                'id'      => 'den-' . $d['id_denuncia'],
+                'tipo'    => 'denuncia',
+                'titulo'  => 'Nueva denuncia',
+                'detalle' => $d['tipo_denuncia'] ?: 'Denuncia de usuario',
+                'fecha'   => (string) $d['fecha_creacion'],
+                'seccion' => 'denuncias',
+            ];
+        }
+
+        usort($items, static fn ($a, $b) => strcmp($b['fecha'], $a['fecha']));
+
+        return $this->response->setJSON(['ok' => true, 'items' => $items]);
+    }
+
     // 4. Cierre de sesión seguro
     public function logout()
     {

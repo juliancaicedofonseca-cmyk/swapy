@@ -11,177 +11,192 @@
     <div>
         <span class="eyebrow">Análisis e información</span>
         <h1>Reportes</h1>
-        <p>Consulta los indicadores y movimientos registrados en Swapy.</p>
+        <p>Indicadores y movimientos registrados en Swapy.</p>
     </div>
+
+    <a
+        href="{% url 'panel_reportes_imprimir' %}?{{ request.GET.urlencode }}"
+        target="_blank"
+        class="rp-btn rp-btn-navy"
+    >
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        Descargar PDF
+    </a>
 </div>
 
 <style>
-.reportes-section {
-    margin-top: 28px;
-}
+.rp-section { margin-top: 18px; }
 
-.reportes-section h2 {
-    font-size: 19px;
-    margin-bottom: 16px;
-}
-
-.reportes-filtros,
-.reportes-card,
-.reportes-chart,
-.reportes-tabla {
-    background: #fff;
-    border: 1px solid #e8eaf0;
-    border-radius: 13px;
-    padding: 20px;
-}
-
-.reportes-filtros {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
-    gap: 15px;
-    align-items: end;
-}
-
-.reportes-campo {
-    display: flex;
-    flex-direction: column;
-    gap: 7px;
-}
-
-.reportes-campo label {
-    font-size: 13px;
+.rp-section-title {
+    font-family: var(--font-display);
+    font-size: 14px;
     font-weight: 600;
-    color: #444;
+    color: var(--ink);
+    margin: 0 0 12px;
 }
 
-.reportes-campo input,
-.reportes-campo select {
-    width: 100%;
-    min-height: 40px;
-    border: 1px solid #d9dce5;
-    border-radius: 8px;
-    padding: 8px 10px;
-    background: white;
-}
-
-.reportes-boton {
+.rp-btn {
     display: inline-flex;
     justify-content: center;
     align-items: center;
+    gap: 8px;
     min-height: 40px;
     padding: 9px 16px;
-    border: 0;
-    border-radius: 8px;
-    background: #2563eb;
-    color: white;
+    border: 1px solid transparent;
+    border-radius: 10px;
     text-decoration: none;
     cursor: pointer;
-    font-weight: 600;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    white-space: nowrap;
 }
+.rp-btn svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.rp-btn-navy { background: var(--ink); color: #fff; }
+.rp-btn-navy:hover { background: var(--ink-soft); }
+.rp-btn-navy svg { color: var(--marigold); }
+.rp-btn-soft { background: #F1F5F9; color: var(--ink); border-color: var(--line); }
+.rp-btn-soft:hover { background: var(--slate-soft); }
 
-.reportes-boton.secundario {
-    background: #eef2f7;
-    color: #333;
-}
-
-.reportes-acciones {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin-top: 15px;
-}
-
-.reportes-grid {
+/* Filtros */
+.rp-filtros {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-    gap: 15px;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) auto auto;
+    gap: 12px;
+    align-items: end;
+    padding: 16px 18px;
 }
-
-.reportes-card {
-    min-width: 0;
-}
-
-.reportes-card small {
-    display: block;
-    color: #687080;
-    margin-bottom: 9px;
-}
-
-.reportes-card strong {
-    font-size: 26px;
-    color: #202938;
-    overflow-wrap: anywhere;
-}
-
-.reportes-chart-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 18px;
-}
-
-.reportes-chart {
-    min-width: 0;
-}
-
-.reportes-chart canvas {
-    width: 100% !important;
-    max-height: 310px;
-}
-
-.reportes-tabla {
-    overflow-x: auto;
-}
-
-.reportes-tabla table {
+.rp-campo { display: flex; flex-direction: column; gap: 6px; }
+.rp-campo label { font-size: 12px; font-weight: 700; color: var(--ink); }
+.rp-campo input,
+.rp-campo select {
     width: 100%;
-    border-collapse: collapse;
-    min-width: 600px;
+    min-height: 40px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 8px 10px;
+    background: #fff;
+    font: inherit;
+    font-size: 13px;
+    color: var(--text);
 }
+.rp-campo input:focus,
+.rp-campo select:focus { outline: none; border-color: var(--slate); }
 
-.reportes-tabla th,
-.reportes-tabla td {
-    padding: 12px;
-    text-align: left;
-    border-bottom: 1px solid #eceef2;
+.rp-alerta {
+    padding: 11px 14px;
+    margin-top: 10px;
+    border-radius: 10px;
+    background: var(--amber-soft);
+    color: #8A4B08;
     font-size: 13px;
 }
 
-.reportes-tabla th {
-    color: #555;
-    background: #f8fafc;
+/* KPI */
+.rp-kpis {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 12px;
 }
+.rp-kpis .stat-card { padding: 14px 16px; min-width: 0; }
+.rp-kpis .stat-number { font-size: 21px; margin-top: 6px; overflow-wrap: anywhere; }
 
-.reportes-vacio {
-    text-align: center !important;
-    color: #777;
-    padding: 22px !important;
+/* Gráficas */
+.rp-charts {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
 }
+.rp-chart { padding: 18px 20px; min-width: 0; }
+.rp-chart h3 { margin: 0 0 16px; font-size: 14px; font-weight: 700; color: var(--ink); }
+.rp-chart canvas { width: 100% !important; max-height: 220px; }
 
-.reportes-alerta {
-    padding: 12px 15px;
-    margin-top: 12px;
-    border-radius: 8px;
-    background: #fff4e5;
-    color: #8a4b08;
+.rp-bar-row { margin-bottom: 14px; }
+.rp-bar-head {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12.5px;
+    color: var(--text-muted);
+    margin-bottom: 6px;
 }
+.rp-bar-head b { color: var(--ink); }
+.rp-bar-track { height: 8px; border-radius: 999px; background: #EEF2F7; overflow: hidden; }
+.rp-bar-fill { height: 100%; border-radius: 999px; }
 
-@media (max-width: 600px) {
-    .reportes-filtros {
-        grid-template-columns: 1fr;
-    }
+.rp-stack {
+    display: flex;
+    height: 14px;
+    border-radius: 999px;
+    overflow: hidden;
+    background: #EEF2F7;
+    margin-bottom: 16px;
+}
+.rp-stack span { height: 100%; }
+.rp-legend { display: flex; flex-direction: column; gap: 9px; }
+.rp-legend-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12.5px;
+    color: var(--text-muted);
+}
+.rp-legend-item i { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+.rp-legend-item b { margin-left: auto; color: var(--ink); }
+.rp-chart-vacio { font-size: 13px; color: var(--text-faint); text-align: center; padding: 30px 0; }
+
+/* Tablas */
+.rp-tabla { overflow-x: auto; }
+.rp-tabla-head {
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--line);
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--ink);
+}
+.rp-tabla table { width: 100%; border-collapse: collapse; min-width: 620px; }
+.rp-tabla th,
+.rp-tabla td {
+    padding: 12px 20px;
+    text-align: left;
+    border-bottom: 1px solid var(--line);
+    font-size: 13px;
+}
+.rp-tabla th {
+    color: var(--text-muted);
+    background: #F6F8FB;
+    font-size: 10.5px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-weight: 700;
+}
+.rp-tabla tbody tr:last-child td { border-bottom: none; }
+.rp-tabla tbody tr:hover { background: #F7FAFD; }
+.rp-tabla .rp-num { color: var(--text-faint); width: 40px; }
+.rp-tabla .rp-nombre { font-weight: 700; color: var(--ink); }
+.rp-tabla .rp-valor { text-align: right; font-weight: 700; color: var(--ink); white-space: nowrap; }
+.rp-tabla th.rp-valor { color: var(--text-muted); }
+.rp-muted { color: var(--text-faint); font-style: italic; }
+.rp-vacio { text-align: center !important; color: var(--text-muted); padding: 24px !important; }
+
+@media (max-width: 1200px) {
+    .rp-kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .rp-charts { grid-template-columns: 1fr 1fr; }
+    .rp-filtros { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 700px) {
+    .rp-kpis { grid-template-columns: 1fr 1fr; }
+    .rp-charts, .rp-filtros { grid-template-columns: 1fr; }
 }
 </style>
 
 <!-- FILTROS -->
-<section class="reportes-section">
-    <h2>Filtros de consulta</h2>
+<section class="rp-section">
+    <form method="GET" class="rp-filtros sw-card">
 
-    <form method="GET" class="reportes-filtros">
-
-        <div class="reportes-campo">
+        <div class="rp-campo">
             <label for="categoria">Categoría</label>
             <select name="categoria" id="categoria">
-                <option value="0">Todas las categorías</option>
+                <option value="0">Todas</option>
                 {% for categoria in categoriasDisponibles %}
                     <option
                         value="{{ categoria.id_categoria }}"
@@ -193,10 +208,10 @@
             </select>
         </div>
 
-        <div class="reportes-campo">
+        <div class="rp-campo">
             <label for="rol">Rol de usuario</label>
             <select name="rol" id="rol">
-                <option value="">Todos los roles</option>
+                <option value="">Todos</option>
                 {% for rol_item in rolesDisponibles %}
                     <option
                         value="{{ rol_item.rol }}"
@@ -208,8 +223,8 @@
             </select>
         </div>
 
-        <div class="reportes-campo">
-            <label for="fecha_inicio">Fecha inicial de solicitudes</label>
+        <div class="rp-campo">
+            <label for="fecha_inicio">Desde</label>
             <input
                 type="date"
                 name="fecha_inicio"
@@ -218,8 +233,8 @@
             >
         </div>
 
-        <div class="reportes-campo">
-            <label for="fecha_fin">Fecha final de solicitudes</label>
+        <div class="rp-campo">
+            <label for="fecha_fin">Hasta</label>
             <input
                 type="date"
                 name="fecha_fin"
@@ -228,142 +243,122 @@
             >
         </div>
 
-        <div>
-            <button type="submit" class="reportes-boton">
-                Aplicar filtros
-            </button>
-        </div>
+        <button type="submit" class="rp-btn rp-btn-navy">Aplicar</button>
+        <a href="{% url 'panel_reportes' %}" class="rp-btn rp-btn-soft">Limpiar</a>
 
     </form>
 
-    <div class="reportes-acciones">
-        <a href="{% url 'panel_reportes' %}" class="reportes-boton secundario">
-            Limpiar filtros
-        </a>
-
-        <a
-            href="{% url 'panel_reportes_imprimir' %}?{{ request.GET.urlencode }}"
-            target="_blank"
-            class="reportes-boton"
-        >
-            Imprimir / Guardar PDF
-        </a>
-    </div>
-
     {% for error in errores_filtros %}
-        <div class="reportes-alerta">{{ error }}</div>
+        <div class="rp-alerta">{{ error }}</div>
     {% endfor %}
 </section>
 
 <!-- INDICADORES GENERALES -->
-<section class="reportes-section">
-    <h2>Indicadores generales</h2>
+<section class="rp-section">
+    <div class="rp-kpis">
 
-    <div class="reportes-grid">
-
-        <article class="reportes-card">
-            <small>Total de usuarios</small>
-            <strong>{{ totalUsuarios|default:0 }}</strong>
+        <article class="stat-card">
+            <div class="stat-label">Total de usuarios</div>
+            <div class="stat-number">{{ totalUsuarios|default:0 }}</div>
         </article>
 
-        <article class="reportes-card">
-            <small>Usuarios activos</small>
-            <strong>{{ usuariosActivos|default:0 }}</strong>
+        <article class="stat-card">
+            <div class="stat-label">Usuarios activos</div>
+            <div class="stat-number">{{ usuariosActivos|default:0 }}</div>
         </article>
 
-        <article class="reportes-card">
-            <small>Usuarios inactivos</small>
-            <strong>{{ usuariosInactivos|default:0 }}</strong>
+        <article class="stat-card">
+            <div class="stat-label">Usuarios inactivos</div>
+            <div class="stat-number">{{ usuariosInactivos|default:0 }}</div>
         </article>
 
-        <article class="reportes-card">
-            <small>Usuarios verificados</small>
-            <strong>{{ usuariosVerificados|default:0 }}</strong>
+        <article class="stat-card">
+            <div class="stat-label">Usuarios verificados</div>
+            <div class="stat-number">{{ usuariosVerificados|default:0 }}</div>
         </article>
 
-        <article class="reportes-card">
-            <small>Total de productos</small>
-            <strong>{{ totalProductos|default:0 }}</strong>
+        <article class="stat-card">
+            <div class="stat-label">Total de productos</div>
+            <div class="stat-number">{{ totalProductos|default:0 }}</div>
         </article>
 
-        <article class="reportes-card">
-            <small>Total de categorías</small>
-            <strong>{{ totalCategorias|default:0 }}</strong>
+        <article class="stat-card">
+            <div class="stat-label">Total de categorías</div>
+            <div class="stat-number">{{ totalCategorias|default:0 }}</div>
         </article>
 
-        <article class="reportes-card">
-            <small>Productos con imagen</small>
-            <strong>{{ productosConImagen|default:0 }}</strong>
+        <article class="stat-card">
+            <div class="stat-label">Productos con imagen</div>
+            <div class="stat-number">{{ productosConImagen|default:0 }}</div>
         </article>
 
-        <article class="reportes-card">
-            <small>Productos sin imagen</small>
-            <strong>{{ productosSinImagen|default:0 }}</strong>
+        <article class="stat-card">
+            <div class="stat-label">Productos sin imagen</div>
+            <div class="stat-number">{{ productosSinImagen|default:0 }}</div>
         </article>
 
-        <article class="reportes-card">
-            <small>Valor estimado de productos</small>
-            <strong>${{ valorTotalProductos|default:0|floatformat:0 }}</strong>
+        <article class="stat-card">
+            <div class="stat-label">Valor estimado</div>
+            <div class="stat-number">${{ valorTotalProductos|default:0|floatformat:"0g" }}</div>
         </article>
 
-        <article class="reportes-card">
-            <small>Solicitudes encontradas</small>
-            <strong>{{ totalSolicitudesEntrega|default:0 }}</strong>
+        <article class="stat-card">
+            <div class="stat-label">Solicitudes</div>
+            <div class="stat-number">{{ totalSolicitudesEntrega|default:0 }}</div>
         </article>
 
     </div>
 </section>
 
 <!-- GRÁFICOS -->
-<section class="reportes-section">
-    <h2>Estadísticas</h2>
+<section class="rp-section">
+    <div class="rp-charts">
 
-    <div class="reportes-chart-grid">
-
-        <article class="reportes-chart">
+        <article class="rp-chart sw-card">
             <h3>Usuarios por rol</h3>
-            <canvas id="graficoRoles"></canvas>
+            <div id="graficoRoles"></div>
         </article>
 
-        <article class="reportes-chart">
+        <article class="rp-chart sw-card">
             <h3>Productos por categoría</h3>
             <canvas id="graficoCategorias"></canvas>
         </article>
 
-        <article class="reportes-chart">
-            <h3>Solicitudes por estado</h3>
-            <canvas id="graficoSolicitudes"></canvas>
+        <article class="rp-chart sw-card">
+            <h3>Solicitudes por estado de entrega</h3>
+            <div id="graficoSolicitudes"></div>
         </article>
 
     </div>
 </section>
 
 <!-- TOP PRODUCTOS -->
-<section class="reportes-section">
-    <h2>10 productos de mayor valor</h2>
-
-    <div class="reportes-tabla">
+<section class="rp-section">
+    <div class="rp-tabla sw-card">
+        <div class="rp-tabla-head">Productos de mayor valor</div>
         <table>
             <thead>
                 <tr>
+                    <th>#</th>
                     <th>Producto</th>
                     <th>Categoría</th>
                     <th>Usuario</th>
-                    <th>Valor estimado</th>
+                    <th class="rp-valor">Valor estimado</th>
                 </tr>
             </thead>
             <tbody>
                 {% for producto in topProductos %}
                 <tr>
-                    <td>{{ producto.nombre_producto|default:"Sin nombre" }}</td>
-                    <td>{{ producto.n_categoria|default:"Sin categoría" }}</td>
-                    <td>{{ producto.username|default:"Sin usuario" }}</td>
-                    <td>${{ producto.valor_estimado|default:0|floatformat:0 }}</td>
+                    <td class="rp-num">{{ forloop.counter }}</td>
+                    <td class="rp-nombre">{{ producto.nombre_producto|default:"Sin nombre" }}</td>
+                    <td><span class="sw-pill">{{ producto.n_categoria|default:"Sin categoría" }}</span></td>
+                    <td>{% if producto.username %}{{ producto.username }}{% else %}<span class="rp-muted">Sin usuario</span>{% endif %}</td>
+                    <td class="rp-valor">${{ producto.valor_estimado|default:0|floatformat:"0g" }}</td>
                 </tr>
                 {% empty %}
                 <tr>
-                    <td colspan="4" class="reportes-vacio">
-                        No hay productos para mostrar.
+                    <td colspan="5" class="rp-vacio">
+                        No hay productos para mostrar con estos filtros.
                     </td>
                 </tr>
                 {% endfor %}
@@ -373,34 +368,33 @@
 </section>
 
 <!-- ÚLTIMOS PRODUCTOS -->
-<section class="reportes-section">
-    <h2>Últimos productos registrados</h2>
-
-    <div class="reportes-tabla">
+<section class="rp-section">
+    <div class="rp-tabla sw-card">
+        <div class="rp-tabla-head">Últimos productos registrados</div>
         <table>
             <thead>
                 <tr>
                     <th>Producto</th>
                     <th>Categoría</th>
                     <th>Usuario</th>
-                    <th>Valor estimado</th>
                     <th>Imagen</th>
+                    <th class="rp-valor">Valor estimado</th>
                 </tr>
             </thead>
             <tbody>
                 {% for producto in ultimosProductos %}
                 <tr>
-                    <td>{{ producto.nombre_producto|default:"Sin nombre" }}</td>
-                    <td>{{ producto.n_categoria|default:"Sin categoría" }}</td>
-                    <td>{{ producto.username|default:"Sin usuario" }}</td>
-                    <td>${{ producto.valor_estimado|default:0|floatformat:0 }}</td>
+                    <td class="rp-nombre">{{ producto.nombre_producto|default:"Sin nombre" }}</td>
+                    <td><span class="sw-pill">{{ producto.n_categoria|default:"Sin categoría" }}</span></td>
+                    <td>{% if producto.username %}{{ producto.username }}{% else %}<span class="rp-muted">Sin usuario</span>{% endif %}</td>
                     <td>
-                        {% if producto.imagen %}Sí{% else %}No{% endif %}
+                        {% if producto.imagen %}<span class="sw-pill ok">Sí</span>{% else %}<span class="sw-pill warn">No</span>{% endif %}
                     </td>
+                    <td class="rp-valor">${{ producto.valor_estimado|default:0|floatformat:"0g" }}</td>
                 </tr>
                 {% empty %}
                 <tr>
-                    <td colspan="5" class="reportes-vacio">
+                    <td colspan="5" class="rp-vacio">
                         No hay productos registrados.
                     </td>
                 </tr>
@@ -411,10 +405,9 @@
 </section>
 
 <!-- ÚLTIMOS USUARIOS -->
-<section class="reportes-section">
-    <h2>Últimos usuarios registrados</h2>
-
-    <div class="reportes-tabla">
+<section class="rp-section">
+    <div class="rp-tabla sw-card">
+        <div class="rp-tabla-head">Últimos usuarios registrados</div>
         <table>
             <thead>
                 <tr>
@@ -429,16 +422,20 @@
             <tbody>
                 {% for usuario in ultimosUsuarios %}
                 <tr>
-                    <td>{{ usuario.id_usuario }}</td>
-                    <td>{{ usuario.username|default:"Sin nombre" }}</td>
+                    <td class="rp-num">{{ usuario.id_usuario }}</td>
+                    <td class="rp-nombre">{{ usuario.username|default:"Sin nombre" }}</td>
                     <td>{{ usuario.correo }}</td>
-                    <td>{{ usuario.rol|default:"Sin rol" }}</td>
-                    <td>{{ usuario.estado|default:"Sin estado" }}</td>
+                    <td><span class="sw-pill">{{ usuario.rol|default:"Sin rol" }}</span></td>
+                    <td>
+                        <span class="sw-pill {% if usuario.estado|lower == 'activo' %}ok{% else %}warn{% endif %}">
+                            {{ usuario.estado|default:"Sin estado" }}
+                        </span>
+                    </td>
                     <td>{{ usuario.verificado|default:"No" }}</td>
                 </tr>
                 {% empty %}
                 <tr>
-                    <td colspan="6" class="reportes-vacio">
+                    <td colspan="6" class="rp-vacio">
                         No hay usuarios registrados.
                     </td>
                 </tr>
@@ -449,10 +446,9 @@
 </section>
 
 <!-- SOLICITUDES -->
-<section class="reportes-section">
-    <h2>Solicitudes de entrega</h2>
-
-    <div class="reportes-tabla">
+<section class="rp-section">
+    <div class="rp-tabla sw-card">
+        <div class="rp-tabla-head">Solicitudes de entrega</div>
         <table>
             <thead>
                 <tr>
@@ -467,16 +463,16 @@
             <tbody>
                 {% for solicitud in solicitudesEntrega %}
                 <tr>
-                    <td>{{ solicitud.id_intercambio }}</td>
-                    <td>{{ solicitud.nombre_producto|default:"Sin producto" }}</td>
+                    <td class="rp-num">{{ solicitud.id_intercambio }}</td>
+                    <td class="rp-nombre">{{ solicitud.nombre_producto|default:"Sin producto" }}</td>
                     <td>{{ solicitud.nombre_solicitante|default:"Sin solicitante" }}</td>
                     <td>{{ solicitud.estado|default:"Sin estado" }}</td>
-                    <td>{{ solicitud.estado_entrega|default:"Sin estado" }}</td>
+                    <td><span class="sw-pill">{{ solicitud.estado_entrega|default:"Sin estado" }}</span></td>
                     <td>{{ solicitud.creado_en|date:"d/m/Y H:i" }}</td>
                 </tr>
                 {% empty %}
                 <tr>
-                    <td colspan="6" class="reportes-vacio">
+                    <td colspan="6" class="rp-vacio">
                         No hay solicitudes en el periodo seleccionado.
                     </td>
                 </tr>
@@ -511,71 +507,95 @@ document.addEventListener("DOMContentLoaded", function () {
         }
     };
 
-    const roles = leerDatos("datos-roles");
-    const categorias = leerDatos("datos-categorias");
-    const solicitudes = leerDatos("datos-solicitudes");
+    const escapar = function (texto) {
+        const div = document.createElement("div");
+        div.textContent = texto == null ? "" : String(texto);
+        return div.innerHTML;
+    };
 
+    const AZULES = ["#0F2A4A", "#3E8ED0", "#7CC4F5", "#B9DDF7", "#245F96", "#1B8FC4"];
+
+    const roles = leerDatos("datos-roles") || [];
+    const categorias = leerDatos("datos-categorias") || [];
+    const solicitudes = leerDatos("datos-solicitudes") || {};
+
+    // ---- Usuarios por rol: barras horizontales con porcentaje ----
+    const contRoles = document.getElementById("graficoRoles");
+    const totalRoles = roles.reduce((s, r) => s + Number(r.total || 0), 0);
+
+    if (!roles.length || !totalRoles) {
+        contRoles.innerHTML = '<div class="rp-chart-vacio">Sin datos para mostrar.</div>';
+    } else {
+        contRoles.innerHTML = roles.map(function (item, i) {
+            const total = Number(item.total || 0);
+            const pct = Math.round((total / totalRoles) * 100);
+            return '<div class="rp-bar-row">'
+                + '<div class="rp-bar-head"><span>' + escapar(item.rol || "Sin rol") + '</span><b>' + total + ' · ' + pct + '%</b></div>'
+                + '<div class="rp-bar-track"><div class="rp-bar-fill" style="width:' + pct + '%;background:' + AZULES[i % AZULES.length] + '"></div></div>'
+                + '</div>';
+        }).join("");
+    }
+
+    // ---- Solicitudes por estado: barra apilada + leyenda ----
+    const contSol = document.getElementById("graficoSolicitudes");
+    const estados = Object.keys(solicitudes);
+    const totalSol = estados.reduce((s, k) => s + Number(solicitudes[k] || 0), 0);
+
+    if (!estados.length || !totalSol) {
+        contSol.innerHTML = '<div class="rp-chart-vacio">No hay solicitudes en el periodo.</div>';
+    } else {
+        let barra = '<div class="rp-stack">';
+        let leyenda = '<div class="rp-legend">';
+        estados.forEach(function (estado, i) {
+            const cantidad = Number(solicitudes[estado] || 0);
+            const pct = Math.round((cantidad / totalSol) * 100);
+            const color = AZULES[i % AZULES.length];
+            barra += '<span style="width:' + ((cantidad / totalSol) * 100) + '%;background:' + color + '" title="' + escapar(estado) + '"></span>';
+            leyenda += '<div class="rp-legend-item"><i style="background:' + color + '"></i>'
+                + escapar(String(estado).replace("_", " ")) + '<b>' + cantidad + ' · ' + pct + '%</b></div>';
+        });
+        contSol.innerHTML = barra + '</div>' + leyenda + '</div>';
+    }
+
+    // ---- Productos por categoría: barras verticales (Chart.js) ----
     if (typeof Chart === "undefined") {
         console.error("No se pudo cargar Chart.js.");
         return;
     }
 
-    new Chart(document.getElementById("graficoRoles"), {
-        type: "doughnut",
-        data: {
-            labels: roles.map(item => item.rol),
-            datasets: [{
-                data: roles.map(item => Number(item.total))
-            }]
-        },
-        options: {
-            responsive: true,
-            plugins: {
-                legend: {
-                    position: "bottom"
-                }
-            }
-        }
-    });
+    const valoresCat = categorias.map(item => Number(item.total));
+    const maxCat = Math.max(0, ...valoresCat);
 
     new Chart(document.getElementById("graficoCategorias"), {
         type: "bar",
         data: {
-            labels: categorias.map(item => item.n_categoria),
+            labels: categorias.map(item => String(item.n_categoria || "").slice(0, 5)),
             datasets: [{
                 label: "Productos",
-                data: categorias.map(item => Number(item.total))
-            }]
-        },
-        options: {
-            responsive: true,
-            scales: {
-                y: {
-                    beginAtZero: true,
-                    ticks: {
-                        precision: 0
-                    }
-                }
-            }
-        }
-    });
-
-    const estados = Object.keys(solicitudes);
-    const cantidades = Object.values(solicitudes);
-
-    new Chart(document.getElementById("graficoSolicitudes"), {
-        type: "pie",
-        data: {
-            labels: estados,
-            datasets: [{
-                data: cantidades.map(Number)
+                data: valoresCat,
+                backgroundColor: valoresCat.map(v => v === maxCat && maxCat > 0 ? "#0F2A4A" : "#3E8ED0"),
+                borderRadius: 6,
+                maxBarThickness: 34
             }]
         },
         options: {
             responsive: true,
             plugins: {
-                legend: {
-                    position: "bottom"
+                legend: { display: false },
+                tooltip: { callbacks: { title: items => categorias[items[0].dataIndex].n_categoria } }
+            },
+            scales: {
+                x: {
+                    grid: { display: false },
+                    ticks: { color: "#5B6B82", font: { size: 10 }, maxRotation: 0, autoSkip: false }
+                },
+                y: {
+                    beginAtZero: true,
+                    grid: { color: "#EEF2F7" },
+                    ticks: {
+                        precision: 0,
+                        color: "#8A99AE"
+                    }
                 }
             }
         }

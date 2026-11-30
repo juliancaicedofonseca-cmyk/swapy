@@ -22,24 +22,32 @@ $soporteErr = session()->getFlashdata('soporte_error');
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
     <title>Mensajes | Swapy</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="<?= base_url('assets/style/chats_style.css') ?>">
+    <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600;700&family=DM+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="<?= base_url('assets/style/chats_style.css') ?>?v=20261129">
 </head>
 
 <body>
 <div id="app">
 
     <div id="sidebar">
+        <div id="sidebar-top">
+            <a href="<?= base_url('index2') ?>" class="chat-wordmark" title="Ir al inicio">swapy<span>.</span></a>
+            <a href="<?= base_url('index2') ?>" class="volver-btn" title="Volver al marketplace">
+                <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+                Volver
+            </a>
+        </div>
+
         <div id="sidebar-header">
             <span id="sidebar-title">Mensajes</span>
             <div id="sidebar-icons">
-                <button class="icon-btn" title="Nuevo chat">✏️</button>
-                <button class="icon-btn" title="Opciones">⋯</button>
+                <button class="icon-btn" title="Nuevo chat" aria-label="Nuevo chat"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></button>
+                <button class="icon-btn" title="Opciones" aria-label="Opciones"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg></button>
             </div>
         </div>
 
         <div id="search-box">
-            <span id="search-icon">🔍</span>
+            <span id="search-icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span>
             <input type="text" placeholder="Buscar conversaciones…" />
         </div>
 
@@ -55,7 +63,8 @@ $soporteErr = session()->getFlashdata('soporte_error');
 
         <div id="support-section">
             <button id="support-open-btn" onclick="openSupport()">
-                🎧 Soporte Técnico
+                <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
+                Soporte técnico
                 <span class="support-badge">!</span>
             </button>
         </div>
@@ -63,7 +72,7 @@ $soporteErr = session()->getFlashdata('soporte_error');
 
     <div id="main">
         <div id="chat-header">
-            <button onclick="window.location.href='<?= base_url('index2') ?>'" class="back-btn" title="Volver">←</button>
+            <button onclick="window.location.href='<?= base_url('index2') ?>'" class="back-btn" title="Volver al marketplace"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>Volver</button>
 
             <div class="avatar">
                 <div class="avatar-img" id="header-avatar"><?= $productoChat ? strtoupper(substr($productoChat['nombre_producto'], 0, 1)) : '?' ?></div>
@@ -77,11 +86,12 @@ $soporteErr = session()->getFlashdata('soporte_error');
 
             <div id="header-actions">
                 <button type="button" class="btn-header-intercambio" onclick="iniciarConfirmacionIntercambio()">
-                    🤝 Confirmar intercambio
+                    <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+                    Confirmar intercambio
                 </button>
-                <button class="header-btn" title="Llamada">📞</button>
-                <button class="header-btn" title="Videollamada">📹</button>
-                <button class="header-btn" title="Información">ℹ️</button>
+                <button class="header-btn" title="Llamada" aria-label="Llamada"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></button>
+                <button class="header-btn" title="Videollamada" aria-label="Videollamada"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg></button>
+                <button class="header-btn" title="Información" aria-label="Información"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg></button>
             </div>
         </div>
 
@@ -102,10 +112,10 @@ $soporteErr = session()->getFlashdata('soporte_error');
         </div>
 
         <div id="input-area">
-            <button class="input-side-btn" title="Adjuntar">➕</button>
-            <button class="input-side-btn" title="Foto">📷</button>
-            <button class="input-side-btn" title="Imagen">🖼️</button>
-            <button class="input-side-btn" title="Audio">🎤</button>
+            <button class="input-side-btn" title="Adjuntar" aria-label="Adjuntar"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></button>
+            <button class="input-side-btn" title="Foto" aria-label="Foto"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></button>
+            <button class="input-side-btn" title="Imagen" aria-label="Imagen"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg></button>
+            <button class="input-side-btn" title="Audio" aria-label="Audio"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/></svg></button>
 
             <div id="msg-input-wrap">
                 <textarea id="msg-input" placeholder="Escribe un mensaje…" rows="1" <?= $productoChat ? '' : 'disabled' ?>></textarea>
@@ -191,16 +201,16 @@ $soporteErr = session()->getFlashdata('soporte_error');
 <div id="support-modal">
     <div id="support-box">
         <div id="support-header">
-            <h3>🎧 Soporte Técnico</h3>
-            <button id="close-support" onclick="closeSupport()" title="Cerrar">✖</button>
+            <h3><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg> Soporte técnico</h3>
+            <button id="close-support" onclick="closeSupport()" title="Cerrar" aria-label="Cerrar"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
         </div>
 
         <form id="support-form" action="<?= base_url('soporte/enviar') ?>" method="POST">
             <?= csrf_field() ?>
 
             <div id="form-tabs">
-                <button type="button" class="form-tab active" data-tab="faq" onclick="switchSupportTab('faq')">❓ Preguntas</button>
-                <button type="button" class="form-tab" data-tab="report" onclick="switchSupportTab('report')">🚩 Reportar</button>
+                <button type="button" class="form-tab active" data-tab="faq" onclick="switchSupportTab('faq')">Preguntas</button>
+                <button type="button" class="form-tab" data-tab="report" onclick="switchSupportTab('report')">Reportar</button>
             </div>
 
             <div id="tab-faq" class="support-tab active">
@@ -251,52 +261,60 @@ $soporteErr = session()->getFlashdata('soporte_error');
 
 <style>
 .btn-header-intercambio {
-    background-color: #28a745;
-    color: white;
-    padding: 6px 12px;
+    background: var(--sky, #7CC4F5);
+    color: var(--navy, #0F2A4A);
+    padding: 9px 14px;
     border: none;
-    border-radius: 6px;
+    border-radius: 10px;
     cursor: pointer;
-    font-weight: bold;
-    font-size: 12px;
+    font-weight: 700;
+    font-size: 12.5px;
     font-family: 'DM Sans', sans-serif;
     display: inline-flex;
     align-items: center;
-    gap: 5px;
-    transition: background 0.2s;
+    gap: 7px;
+    transition: background 0.2s, transform 0.15s;
     margin-right: 4px;
+    white-space: nowrap;
 }
+.btn-header-intercambio .ico { width: 15px; height: 15px; stroke-width: 2.2; }
 .btn-header-intercambio:hover {
-    background-color: #218838;
+    background: #9AD3F8;
+    transform: translateY(-1px);
 }
 
-.modal-bg { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 9999; justify-content: center; align-items: center; }
+.modal-bg { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(15, 42, 74, 0.55); backdrop-filter: blur(4px); z-index: 9999; justify-content: center; align-items: center; padding: 16px; }
 .modal-bg.open { display: flex; }
-.modal-box { background: white; padding: 25px; border-radius: 12px; width: 90%; max-width: 450px; box-shadow: 0 5px 15px rgba(0,0,0,0.3); color: #333; font-family: 'DM Sans', sans-serif; }
-.modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; border-bottom: 1px solid #eee; padding-bottom: 10px; }
-.modal-header h3 { margin: 0; font-family: 'Syne', sans-serif; color: #111; }
-.close-btn { cursor: pointer; font-size: 28px; color: #999; line-height: 1; }
-.close-btn:hover { color: #333; }
-.form-group { margin-bottom: 18px; display: flex; flex-direction: column; }
-.form-group label { margin-bottom: 6px; font-weight: 500; font-size: 14px; color: #555; text-align: left; }
-.form-group input, .form-group textarea { padding: 10px; border: 1px solid #ccc; border-radius: 6px; font-size: 14px; font-family: inherit; resize: vertical; }
-.simulation-note { margin: -8px 0 18px; color: #6c757d; font-size: 13px; }
+.modal-box { background: #fff; padding: 24px; border-radius: 18px; width: 90%; max-width: 450px; box-shadow: 0 24px 60px rgba(15, 42, 74, 0.3); color: #0F2A4A; font-family: 'DM Sans', sans-serif; }
+.modal-box > p { color: #5B6B82; font-size: 14px; line-height: 1.5; }
+.modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; border-bottom: 1px solid #E2E8F0; padding-bottom: 12px; }
+.modal-header h3 { margin: 0; font-family: 'Unbounded', sans-serif; font-size: 17px; font-weight: 700; color: #0F2A4A; letter-spacing: -0.01em; }
+.close-btn { cursor: pointer; font-size: 24px; color: #8A99AE; line-height: 1; width: 32px; height: 32px; border-radius: 10px; display: inline-flex; align-items: center; justify-content: center; }
+.close-btn:hover { color: #0F2A4A; background: #E3F1FC; }
+.form-group { margin-bottom: 16px; display: flex; flex-direction: column; }
+.form-group label { margin-bottom: 6px; font-weight: 700; font-size: 12px; letter-spacing: .04em; text-transform: uppercase; color: #3E8ED0; text-align: left; }
+.form-group input, .form-group textarea { padding: 11px 13px; border: 1px solid #E2E8F0; background: #F8FAFC; border-radius: 10px; font-size: 14px; font-family: inherit; resize: vertical; color: #0F2A4A; outline: none; }
+.form-group input:focus, .form-group textarea:focus { border-color: #3E8ED0; background: #fff; }
+.simulation-note { margin: -4px 0 18px; color: #5B6B82; font-size: 13px; }
 
 /* Ajustado a 100vw y 100vh para que el video no salga cortado */
+.modal-bg#modal-indexx { padding: 0; }
 .indexx-modal-box { position: relative; width: 100vw; height: 100vh; max-width: 100%; max-height: 100%; background: #050811; border-radius: 0; overflow: hidden; }
 .indexx-frame { width: 100%; height: 100%; border: 0; display: block; }
-.indexx-close { position: absolute; top: 20px; right: 25px; z-index: 10; width: 40px; height: 40px; border: 0; border-radius: 50%; background: rgba(0, 0, 0, .65); color: #fff; font-size: 30px; line-height: 1; cursor: pointer; }
+.indexx-close { position: absolute; top: 20px; right: 25px; z-index: 10; width: 42px; height: 42px; border: 0; border-radius: 12px; background: rgba(15, 42, 74, .8); color: #fff; font-size: 28px; line-height: 1; cursor: pointer; }
+.indexx-close:hover { background: #0F2A4A; color: #7CC4F5; }
 .waiting-chat-box { text-align: center; }
-.waiting-chat-box h3 { margin: 14px 0 8px; color: #111; }
-.waiting-chat-box p { margin: 0 0 14px; color: #555; }
-.waiting-chat-box strong { color: #007bff; }
-.chat-loader { width: 48px; height: 48px; margin: 0 auto; border: 5px solid #dce8f5; border-top-color: #007bff; border-radius: 50%; animation: chatSpin .9s linear infinite; }
+.waiting-chat-box h3 { margin: 16px 0 8px; color: #0F2A4A; font-family: 'Unbounded', sans-serif; font-size: 17px; }
+.waiting-chat-box p { margin: 0 0 14px; color: #5B6B82; }
+.waiting-chat-box strong { color: #3E8ED0; }
+.chat-loader { width: 50px; height: 50px; margin: 0 auto; border: 5px solid #E3F1FC; border-top-color: #3E8ED0; border-radius: 50%; animation: chatSpin .9s linear infinite; }
 @keyframes chatSpin { to { transform: rotate(360deg); } }
 
-.modal-footer { display: flex; justify-content: flex-end; gap: 12px; margin-top: 20px; border-top: 1px solid #eee; padding-top: 15px; }
-.btn-secundario { background: #6c757d; color: white; border: none; padding: 8px 16px; border-radius: 6px; cursor: pointer; font-weight: 500; }
-.btn-primario { background: #007bff; color: white; border: none; padding: 8px 16px; border-radius: 6px; cursor: pointer; font-weight: 500; }
-.btn-primario:hover { background: #0056b3; }
+.modal-footer { display: flex; justify-content: flex-end; gap: 10px; margin-top: 20px; border-top: 1px solid #E2E8F0; padding-top: 16px; }
+.btn-secundario { background: #fff; color: #0F2A4A; border: 1px solid #CBD5E1; padding: 10px 16px; border-radius: 10px; cursor: pointer; font-weight: 600; font-family: inherit; }
+.btn-secundario:hover { background: #F1F6FB; }
+.btn-primario { background: #0F2A4A; color: #fff; border: none; padding: 10px 16px; border-radius: 10px; cursor: pointer; font-weight: 700; font-family: inherit; }
+.btn-primario:hover { background: #1E4672; }
 </style>
 
 <script>

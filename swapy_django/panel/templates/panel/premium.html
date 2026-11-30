@@ -10,143 +10,108 @@ Usuarios Premium | Swapy
 <style>
 .premium-page { width: 100%; }
 
-.premium-page .encabezado {
-    display: flex;
-    justify-content: space-between;
+.pm-btn {
+    display: inline-flex;
     align-items: center;
-    flex-wrap: wrap;
-    gap: 15px;
-    margin-bottom: 25px;
-}
-
-.premium-page .encabezado h1 { margin: 0; color: #173b35; font-size: 25px; }
-.premium-page .encabezado p { margin: 7px 0 0; color: #71817d; font-size: 14px; }
-
-.premium-page .resumenes {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
-    gap: 14px;
-    margin-bottom: 22px;
-}
-
-.premium-page .resumen {
-    background: #ffffff;
-    border: 1px solid #e5eeeb;
-    border-radius: 14px;
-    padding: 18px;
-}
-
-.premium-page .resumen span { display: block; color: #71817d; font-size: 13px; }
-.premium-page .resumen strong { display: block; margin-top: 8px; color: #176b58; font-size: 24px; }
-
-.premium-page .filtros {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: flex-end;
-    gap: 12px;
-    background: #ffffff;
-    border: 1px solid #e5eeeb;
-    border-radius: 14px;
-    padding: 18px;
-    margin-bottom: 22px;
-}
-
-.premium-page .filtros label {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    color: #35534b;
-    font-size: 12px;
-    font-weight: 700;
-}
-
-.premium-page .filtros select {
-    min-width: 190px;
-    padding: 9px 10px;
-    border: 1px solid #d6e2de;
-    border-radius: 9px;
-    font: inherit;
-    font-weight: 400;
-    color: #40534d;
-    background: #fff;
-}
-
-.premium-page .btn {
-    display: inline-block;
+    justify-content: center;
+    gap: 8px;
     padding: 10px 16px;
-    border: 0;
-    border-radius: 9px;
+    border: 1px solid transparent;
+    border-radius: 10px;
     font: inherit;
     font-size: 13px;
     font-weight: 700;
     text-decoration: none;
     cursor: pointer;
+    white-space: nowrap;
 }
+.pm-btn svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.pm-btn-navy { background: var(--ink); color: #fff; }
+.pm-btn-navy:hover { background: var(--ink-soft); }
+.pm-btn-navy svg { color: var(--marigold); }
+.pm-btn-soft { background: #F1F5F9; color: var(--ink); border-color: var(--line); }
+.pm-btn-soft:hover { background: var(--slate-soft); }
 
-.premium-page .btn-primario { background: #176b58; color: #fff; }
-.premium-page .btn-secundario { background: #edf5f1; color: #26745c; }
-.premium-page .btn-pdf { background: #c0392b; color: #fff; }
-
-.premium-page .filtro-activo {
-    margin: -8px 0 16px;
-    color: #71817d;
-    font-size: 13px;
+.pm-kpis {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 18px;
 }
+.pm-kpis .stat-card { padding: 16px 18px; }
+.pm-kpis .stat-number { font-size: 22px; margin-top: 6px; overflow-wrap: anywhere; }
 
-.premium-page .tabla-contenedor {
-    background: #ffffff;
-    border: 1px solid #e5eeeb;
-    border-radius: 14px;
-    overflow-x: auto;
+.pm-filtros {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) auto auto;
+    align-items: end;
+    gap: 12px;
+    padding: 16px 18px;
+    margin-bottom: 10px;
 }
-
-.premium-page table { width: 100%; min-width: 1000px; border-collapse: collapse; }
-
-.premium-page th {
-    background: #f3f8f6;
-    color: #35534b;
+.pm-filtros label {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    color: var(--ink);
     font-size: 12px;
+    font-weight: 700;
+}
+.pm-filtros select {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--text);
+    background: #fff;
+}
+.pm-filtros select:focus { outline: none; border-color: var(--slate); }
+
+.pm-filtro-activo { margin: 0 0 14px 2px; color: var(--text-muted); font-size: 12.5px; }
+.pm-filtro-activo strong { color: var(--ink); }
+
+.pm-tabla { overflow-x: auto; }
+.pm-tabla table { width: 100%; min-width: 980px; border-collapse: collapse; }
+.pm-tabla th {
+    background: #F6F8FB;
+    color: var(--text-muted);
+    font-size: 10.5px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
     font-weight: 700;
     text-align: left;
-    padding: 15px 13px;
+    padding: 13px 16px;
     white-space: nowrap;
+    border-bottom: 1px solid var(--line);
 }
-
-.premium-page td {
-    padding: 14px 13px;
-    border-top: 1px solid #edf1ef;
-    color: #40534d;
+.pm-tabla td {
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--line);
+    color: var(--text);
     font-size: 13px;
-    vertical-align: top;
+    vertical-align: middle;
 }
+.pm-tabla tbody tr:last-child td { border-bottom: none; }
+.pm-tabla tbody tr:hover { background: #F7FAFD; }
+.pm-tabla .pm-usuario strong { color: var(--ink); }
+.pm-sec { display: block; color: var(--text-faint); font-size: 11.5px; margin-top: 4px; }
+.pm-monto { font-weight: 700; color: var(--ink); white-space: nowrap; }
+.pm-ref { font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: var(--text-muted); }
+.pm-cats { color: var(--text-muted); font-size: 12.5px; }
 
-.premium-page .dato-secundario { display: block; color: #899590; font-size: 11px; margin-top: 5px; }
-
-.premium-page .plan {
-    display: inline-block;
-    padding: 5px 10px;
-    border-radius: 20px;
-    background: #fff4d6;
-    color: #8a6100;
-    font-size: 12px;
-    font-weight: 700;
-    white-space: nowrap;
+@media (max-width: 1200px) {
+    .pm-kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
-
-.premium-page .estado {
-    display: inline-block;
-    padding: 5px 9px;
-    border-radius: 20px;
-    font-size: 11px;
-    font-weight: 700;
-    white-space: nowrap;
+@media (max-width: 900px) {
+    .pm-filtros { grid-template-columns: 1fr 1fr; }
 }
-
-.premium-page .estado-vigente { background: #edf5f1; color: #26745c; }
-.premium-page .estado-vencido { background: #fbeaea; color: #a33a3a; }
-
-.premium-page .vacio { text-align: center; padding: 45px 20px; color: #81908a; }
-.premium-page .vacio strong { display: block; color: #40534d; margin-bottom: 8px; font-size: 16px; }
+@media (max-width: 600px) {
+    .pm-kpis { grid-template-columns: 1fr 1fr; }
+    .pm-filtros { grid-template-columns: 1fr; }
+}
 </style>
 {% endblock %}
 
@@ -155,29 +120,31 @@ Usuarios Premium | Swapy
 
 <div class="premium-page">
 
-    <div class="encabezado">
+    <div class="section-header">
         <div>
-            <h1>⭐ Usuarios Premium</h1>
-            <p>Pagos premium aprobados, con el plan que compró cada usuario.</p>
+            <span class="eyebrow">Suscripciones</span>
+            <h1>Usuarios Premium</h1>
+            <p>Pagos aprobados y el plan que compró cada usuario.</p>
         </div>
 
-        <a class="btn btn-pdf"
+        <a class="pm-btn pm-btn-navy"
            href="{% url 'panel_premium_imprimir' %}{% if querystring %}?{{ querystring }}{% endif %}"
            target="_blank">
-            📄 Generar PDF de esta consulta
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Descargar PDF
         </a>
     </div>
 
-    <div class="resumenes">
-        <div class="resumen"><span>Usuarios</span><strong>{{ total_usuarios }}</strong></div>
-        <div class="resumen"><span>Pagos</span><strong>{{ total_pagos }}</strong></div>
+    <div class="pm-kpis">
+        <article class="stat-card"><div class="stat-label">Usuarios</div><div class="stat-number">{{ total_usuarios }}</div></article>
+        <article class="stat-card"><div class="stat-label">Pagos</div><div class="stat-number">{{ total_pagos }}</div></article>
         {% for plan, cantidad in por_plan.items %}
-        <div class="resumen"><span>Plan {{ plan }}</span><strong>{{ cantidad }}</strong></div>
+        <article class="stat-card"><div class="stat-label">Plan {{ plan }}</div><div class="stat-number">{{ cantidad }}</div></article>
         {% endfor %}
-        <div class="resumen"><span>Total recaudado</span><strong>${{ total_recaudado }}</strong></div>
+        <article class="stat-card highlight"><div class="stat-label">Total recaudado</div><div class="stat-number">${{ total_recaudado }}</div></article>
     </div>
 
-    <form class="filtros" method="get">
+    <form class="pm-filtros sw-card" method="get">
         <label>
             Plan pagado
             <select name="plan">
@@ -189,7 +156,7 @@ Usuarios Premium | Swapy
         </label>
 
         <label>
-            Tiene productos en la categoría
+            Categoría de sus productos
             <select name="categoria">
                 <option value="">Todas las categorías</option>
                 {% for categoria in categorias %}
@@ -209,13 +176,13 @@ Usuarios Premium | Swapy
             </select>
         </label>
 
-        <button type="submit" class="btn btn-primario">Filtrar</button>
-        <a href="{% url 'panel_premium' %}" class="btn btn-secundario">Limpiar</a>
+        <button type="submit" class="pm-btn pm-btn-navy">Filtrar</button>
+        <a href="{% url 'panel_premium' %}" class="pm-btn pm-btn-soft">Limpiar</a>
     </form>
 
-    <p class="filtro-activo">Mostrando: <strong>{{ filtros_texto }}</strong></p>
+    <p class="pm-filtro-activo">Mostrando: <strong>{{ filtros_texto }}</strong></p>
 
-    <div class="tabla-contenedor">
+    <div class="pm-tabla sw-card">
 
         {% if pagos %}
 
@@ -223,36 +190,36 @@ Usuarios Premium | Swapy
             <thead>
                 <tr>
                     <th>Usuario</th>
-                    <th>Plan pagado</th>
+                    <th>Plan</th>
                     <th>Monto</th>
                     <th>Fecha de pago</th>
                     <th>Referencia</th>
-                    <th>Suscripción actual</th>
-                    <th>Categorías de sus productos</th>
+                    <th>Suscripción</th>
+                    <th>Categorías</th>
                 </tr>
             </thead>
 
             <tbody>
                 {% for pago in pagos %}
                 <tr>
-                    <td>
+                    <td class="pm-usuario">
                         <strong>{{ pago.nombre }}</strong>
-                        <span class="dato-secundario">{{ pago.correo }}</span>
-                        {% if pago.telefono %}<span class="dato-secundario">{{ pago.telefono }}</span>{% endif %}
+                        <span class="pm-sec">{{ pago.correo }}</span>
+                        {% if pago.telefono %}<span class="pm-sec">{{ pago.telefono }}</span>{% endif %}
                     </td>
-                    <td><span class="plan">{{ pago.plan }}</span></td>
-                    <td>${{ pago.monto_texto }} COP</td>
+                    <td><span class="sw-pill sky">{{ pago.plan }}</span></td>
+                    <td class="pm-monto">${{ pago.monto_texto }} COP</td>
                     <td>{{ pago.creado_en|date:"d/m/Y H:i" }}</td>
-                    <td>{{ pago.referencia }}</td>
+                    <td class="pm-ref">{{ pago.referencia }}</td>
                     <td>
-                        <span class="estado {% if pago.vigente %}estado-vigente{% else %}estado-vencido{% endif %}">
+                        <span class="sw-pill {% if pago.vigente %}ok{% else %}bad{% endif %}">
                             {{ pago.estado_texto }}
                         </span>
                         {% if pago.fecha_fin %}
-                        <span class="dato-secundario">Vence: {{ pago.fecha_fin|date:"d/m/Y" }}</span>
+                        <span class="pm-sec">Vence {{ pago.fecha_fin|date:"d/m/Y" }}</span>
                         {% endif %}
                     </td>
-                    <td>{{ pago.categorias_productos|default:"Sin productos activos" }}</td>
+                    <td class="pm-cats">{{ pago.categorias_productos|default:"Sin productos activos" }}</td>
                 </tr>
                 {% endfor %}
             </tbody>
@@ -260,9 +227,10 @@ Usuarios Premium | Swapy
 
         {% else %}
 
-        <div class="vacio">
-            <strong>No hay pagos premium para esta consulta.</strong>
-            Cambia los filtros o pulsa “Limpiar”.
+        <div class="empty-state">
+            <div class="empty-icon">★</div>
+            <h3>No hay pagos premium para esta consulta</h3>
+            <p>Cuando un usuario compre un plan aparecerá aquí. Si aplicaste filtros, cámbialos o pulsa “Limpiar”.</p>
         </div>
 
         {% endif %}

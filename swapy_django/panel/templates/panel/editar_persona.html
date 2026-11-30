@@ -1,54 +1,16 @@
-
+{% extends "panel/base_admin.html" %}
 {% load static %}
-<!DOCTYPE html>
-<html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Editar persona | Swapy</title>
+{% block titulo %}Editar persona | Swapy{% endblock %}
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+{% block personas_active %}active{% endblock %}
 
-    <link rel="stylesheet" href="{% static 'panel/admin.css' %}">
+{% block estilos %}
+<style>
 
-    <style>
-        * {
-            box-sizing: border-box;
-        }
 
-        html, body {
-            width: 100%;
-            min-height: 100%;
-            margin: 0;
-        }
 
-        body {
-            background: var(--paper-soft);
-            font-family: 'DM Sans', sans-serif;
-        }
 
-        .admin-wrapper {
-            display: block !important;
-            width: 100% !important;
-            min-height: 100vh;
-            margin: 0 !important;
-            padding: 0 !important;
-        }
-
-        main.main-content-admin.editar-container {
-            display: flex !important;
-            justify-content: center !important;
-            align-items: flex-start !important;
-            width: 100% !important;
-            max-width: none !important;
-            min-width: 0 !important;
-            margin: 0 !important;
-            padding: 45px 24px !important;
-            box-sizing: border-box !important;
-        }
 
         .editar-card {
             display: block !important;
@@ -57,7 +19,7 @@
             min-width: 0 !important;
             margin: 0 auto !important;
             padding: 35px;
-            background: var(--paper);
+            background: var(--surface);
             border: 1px solid var(--line);
             border-radius: 16px;
             box-sizing: border-box;
@@ -75,7 +37,7 @@
 
         .editar-header h1 {
             margin: 0;
-            font-family: 'Syne', sans-serif;
+            font-family: var(--font-display);
             font-size: 27px;
             color: var(--ink);
         }
@@ -126,7 +88,7 @@
             padding: 0 15px;
             border: 1px solid var(--line);
             border-radius: var(--radius-sm);
-            background: var(--paper-soft);
+            background: var(--surface);
             color: var(--ink);
             font-family: 'DM Sans', sans-serif;
             font-size: 15px;
@@ -140,7 +102,7 @@
         }
 
         .grupo input[readonly] {
-            background: #edf0eb;
+            background: #F1F5F9;
             color: var(--text-muted);
             cursor: not-allowed;
         }
@@ -161,7 +123,7 @@
 
         .seccion-formulario h2 {
             margin: 0 0 7px;
-            font-family: 'Syne', sans-serif;
+            font-family: var(--font-display);
             font-size: 18px;
             color: var(--ink);
         }
@@ -185,9 +147,9 @@
             padding: 14px 16px;
             margin-bottom: 22px;
             border-radius: var(--radius-sm);
-            background: #fff0ed;
-            color: #a33c2c;
-            border: 1px solid #e8b8ae;
+            background: #FDECEC;
+            color: #A93232;
+            border: 1px solid #F5C6C6;
             font-size: 14px;
         }
 
@@ -229,7 +191,7 @@
             min-height: 52px;
             padding: 0 25px;
             border-radius: var(--radius-sm);
-            background: var(--paper-soft);
+            background: var(--surface);
             color: var(--ink);
             border: 1px solid var(--line);
             text-decoration: none;
@@ -239,13 +201,10 @@
         }
 
         .btn-cancelar:hover {
-            background: #e8ece5;
+            background: #E2E8F0;
         }
 
         @media (max-width: 700px) {
-            main.main-content-admin.editar-container {
-                padding: 20px 12px !important;
-            }
 
             .editar-card {
                 padding: 22px 17px;
@@ -265,37 +224,59 @@
                 width: 100%;
             }
         }
-    </style>
-</head>
+    
+/* ===== Rediseño Swapy: formularios de personas ===== */
+.persona-page { max-width: 980px; }
+.persona-header { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.btn-volver-personas {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 10px 16px; border-radius: 10px;
+    background: var(--surface); border: 1px solid var(--line);
+    color: var(--ink); font-weight: 600; font-size: 13.5px; text-decoration: none;
+}
+.btn-volver-personas:hover { border-color: var(--slate); background: var(--slate-soft); }
+.btn-volver-personas svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.persona-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 26px;
+    box-shadow: var(--shadow-card);
+}
+.persona-card input, .persona-card select, .persona-card textarea {
+    background: var(--surface) !important;
+    border: 1px solid var(--line) !important;
+    border-radius: 10px !important;
+    color: var(--text);
+    font-family: inherit;
+}
+.persona-card input:focus, .persona-card select:focus, .persona-card textarea:focus {
+    outline: none !important;
+    border-color: var(--slate) !important;
+    box-shadow: 0 0 0 3px rgba(62, 142, 208, 0.15);
+}
+.persona-page .persona-card { margin: 0 !important; max-width: none !important; }
+.persona-card input[readonly] { background: #F6F8FB !important; color: var(--text-muted); }
+.persona-card h2, .persona-card h3 { font-family: var(--font-display); color: var(--ink); letter-spacing: -0.01em; }
+</style>
+{% endblock %}
 
-<body>
+{% block contenido %}
+<div class="persona-page">
+    <div class="section-header persona-header">
+        <div>
+            <span class="eyebrow">Gestión de usuarios</span>
+            <h1>Editar persona</h1>
+            <p>Modifica la información de la persona registrada.</p>
+        </div>
+        <a href="{% url 'panel_personas' %}" class="btn-volver-personas">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+            Volver a personas
+        </a>
+    </div>
 
-<div class="admin-wrapper">
+    <div class="editar-card persona-card">
 
-    <main class="main-content-admin editar-container">
-
-        <div class="editar-card">
-
-            <!-- ENCABEZADO -->
-            <div class="editar-header">
-
-                <div>
-                    <h1>Editar persona</h1>
-
-                    <div class="editar-subtitulo">
-                        Modifica la información de la persona registrada.
-                    </div>
-                </div>
-
-                <a
-                    href="{% url 'panel_personas' %}"
-                    class="cerrar"
-                    title="Volver"
-                >
-                    ×
-                </a>
-
-            </div>
 
             <!-- ERROR -->
             {% if error %}
@@ -535,18 +516,12 @@
                         type="submit"
                         class="btn-guardar"
                     >
-                        💾 Guardar cambios
+                        Guardar cambios
                     </button>
 
                 </div>
 
             </form>
-
-        </div>
-
-    </main>
-
+    </div>
 </div>
-
-</body>
-</html>
+{% endblock %}
