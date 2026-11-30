@@ -12,6 +12,8 @@ use CodeIgniter\Filters\InvalidChars;
 use CodeIgniter\Filters\PageCache;
 use CodeIgniter\Filters\PerformanceMetrics;
 use CodeIgniter\Filters\SecureHeaders;
+use App\Filters\AuthFilter;
+use App\Filters\AdminFilter;
 
 class Filters extends BaseFilters
 {
@@ -34,6 +36,8 @@ class Filters extends BaseFilters
         'forcehttps'    => ForceHTTPS::class,
         'pagecache'     => PageCache::class,
         'performance'   => PerformanceMetrics::class,
+        'auth'          => AuthFilter::class,
+        'authAdmin'     => AdminFilter::class,
     ];
 
     /**
@@ -106,5 +110,37 @@ class Filters extends BaseFilters
      *
      * @var array<string, array<string, list<string>>>
      */
-    public array $filters = [];
+    public array $filters = [
+        // Rutas que requieren cualquier usuario con sesión iniciada
+        'auth' => [
+            'before' => self::RUTAS_USUARIO,
+            'after'  => self::RUTAS_USUARIO,
+        ],
+        // Rutas exclusivas del administrador
+        'authAdmin' => [
+            'before' => self::RUTAS_ADMIN,
+            'after'  => self::RUTAS_ADMIN,
+        ],
+    ];
+
+    private const RUTAS_USUARIO = [
+        'index2',
+        'chat',
+        'cliente',
+        'perfil', 'perfil/*',
+        'editarperfil',
+        'premium', 'premium/*',
+        'producto',
+        'conversaciones', 'conversaciones/*',
+        'chat-ia/*',
+        'intercambio/*',
+        'soporte/*',
+        'api/*',
+    ];
+
+    private const RUTAS_ADMIN = [
+        'admin', 'admin/*',
+        'admin_*',
+        'reportes', 'reportes/*',
+    ];
 }

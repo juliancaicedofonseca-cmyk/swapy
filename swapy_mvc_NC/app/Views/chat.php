@@ -150,7 +150,7 @@ $soporteErr = session()->getFlashdata('soporte_error');
         <div class="chat-loader" aria-hidden="true"></div>
         <h3>Esperando confirmación</h3>
         <p>Esperando que el otro intercambiario acepte.</p>
-        <strong>Continuando en <span id="chat-countdown">10</span> segundos</strong>
+        <strong>Continuando en <span id="chat-countdown">5</span> segundos</strong>
     </div>
 </div>
 
@@ -334,7 +334,7 @@ $soporteErr = session()->getFlashdata('soporte_error');
         closeModal('modal-confirmar-intercambio');
         openModal('modal-esperando-intercambio');
 
-        var segundos = 10;
+        var segundos = 5;
         var contador = document.getElementById('chat-countdown');
         contador.textContent = segundos;
         var temporizador = window.setInterval(function() {

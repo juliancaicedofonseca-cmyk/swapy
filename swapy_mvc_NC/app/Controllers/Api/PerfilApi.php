@@ -7,8 +7,39 @@ use App\Models\UsuarioModel;
 
 class PerfilApi extends BaseController
 {
+    /**
+     * Solo el dueño del perfil (o un administrador) puede leerlo o
+     * modificarlo; cambiar el número en la URL no da acceso a otros perfiles.
+     */
+    private function accesoDenegado($id)
+    {
+        $session = session();
+        $idSesion = (int) $session->get('id_usuario');
+        $esAdmin = strtolower((string) $session->get('rol')) === 'administrador';
+
+        if (!$session->get('isLoggedIn') || $idSesion <= 0) {
+            return $this->response->setStatusCode(401)->setJSON([
+                'ok' => false,
+                'mensaje' => 'Debes iniciar sesión.',
+            ]);
+        }
+
+        if ($idSesion !== (int) $id && !$esAdmin) {
+            return $this->response->setStatusCode(403)->setJSON([
+                'ok' => false,
+                'mensaje' => 'No tienes permiso para acceder a este perfil.',
+            ]);
+        }
+
+        return null;
+    }
+
     public function mostrar($id)
     {
+        if ($denegado = $this->accesoDenegado($id)) {
+            return $denegado;
+        }
+
         $model = new UsuarioModel();
         $usuario = $model->obtenerPorId((int) $id);
 
@@ -29,6 +60,10 @@ class PerfilApi extends BaseController
 
     public function actualizar($id)
     {
+        if ($denegado = $this->accesoDenegado($id)) {
+            return $denegado;
+        }
+
         $model = new UsuarioModel();
         $usuario = $model->obtenerPorId((int) $id);
 

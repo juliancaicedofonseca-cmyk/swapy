@@ -231,12 +231,27 @@ window.addEventListener('load', () => {
     }
 
     // Abrir / cerrar
+    // Al abrir la campana se quita el numerito (las nuevas siguen resaltadas mientras está abierta)
+    function alternarPanel() {
+        const abrir = !panel.classList.contains('open');
+        panel.classList.toggle('open', abrir);
+        if (abrir) {
+            const vistas = leerVistas();
+            items.forEach(i => vistas.add(i.id));
+            guardarVistas(vistas);
+            contador.style.display = 'none';
+            if (dot) dot.style.display = 'none';
+            bell.title = 'Notificaciones';
+        } else {
+            pintar();
+        }
+    }
     bell.addEventListener('click', (e) => {
         if (panel.contains(e.target)) return;
-        panel.classList.toggle('open');
+        alternarPanel();
     });
     bell.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); panel.classList.toggle('open'); }
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); alternarPanel(); }
     });
     document.addEventListener('click', (e) => { if (!bell.contains(e.target)) panel.classList.remove('open'); });
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape') panel.classList.remove('open'); });
@@ -264,4 +279,32 @@ window.addEventListener('load', () => {
 
     cargar();
     setInterval(cargar, INTERVALO);
+})();
+
+
+// ============================================================
+// NUMERITOS DEL MENÚ LATERAL
+// Al hacer clic en una sección se oculta su numerito. Vuelve a
+// aparecer solo si el número sube (llegó algo nuevo).
+// ============================================================
+(function () {
+    const CLAVE = 'swapy_emp_badges_vistos';
+    let vistos = {};
+    try { vistos = JSON.parse(localStorage.getItem(CLAVE) || '{}'); } catch (e) { vistos = {}; }
+
+    document.querySelectorAll('.nav-item').forEach(item => {
+        const badge = item.querySelector('.nav-badge');
+        if (!badge || !item.id) return;
+        const valor = parseInt(badge.textContent, 10) || 0;
+
+        if (valor <= 0 || (vistos[item.id] !== undefined && valor <= vistos[item.id])) {
+            badge.style.display = 'none';
+        }
+
+        item.addEventListener('click', () => {
+            badge.style.display = 'none';
+            vistos[item.id] = valor;
+            localStorage.setItem(CLAVE, JSON.stringify(vistos));
+        });
+    });
 })();

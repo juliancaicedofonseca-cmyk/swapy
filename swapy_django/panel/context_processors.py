@@ -20,6 +20,10 @@ def sidebar_admin(request):
     if not request.session.get("admin_autenticado"):
         return {}
 
+    # Solo es True en la primera página tras iniciar sesión: base_admin.html
+    # lo usa para marcar esa pestaña como "autorizada".
+    marcar_pestana = request.session.pop("marcar_pestana", False)
+
     try:
         with connection.cursor() as cursor:
             personas = _contar(cursor, "SELECT COUNT(*) FROM usuario")
@@ -36,11 +40,12 @@ def sidebar_admin(request):
                   AND (fecha_fin IS NULL OR fecha_fin > CURRENT_TIMESTAMP)
             """)
     except Exception:
-        return {}
+        return {"marcar_pestana": marcar_pestana}
 
     base_php = getattr(settings, "SWAPY_PHP_URL", "").replace("index.php/", "")
 
     return {
+        "marcar_pestana": marcar_pestana,
         "php_img_base": base_php + "assets/IMG/" if base_php else "",
         # Respaldo para la barra superior en vistas que no envían "correo"
         # (el contexto de cada vista tiene prioridad sobre este valor).

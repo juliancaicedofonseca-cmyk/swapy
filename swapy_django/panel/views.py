@@ -13,6 +13,8 @@ from datetime import date
 
 from django.shortcuts import render, redirect
 from django.views.decorators.http import require_POST
+from django.views.decorators.cache import never_cache
+from django.core.cache import cache
 from django.db.models import Q
 from django.db import connection, transaction
 from django.core.exceptions import ValidationError
@@ -70,6 +72,9 @@ def verificar_contrasena(contrasena_ingresada, hash_guardado):
 # ==========================================
 
 def administrador_requerido(view_func):
+    # never_cache: el navegador no guarda la página, así que tras cerrar
+    # sesión no se puede ver con "Atrás" ni pegando la URL.
+    @never_cache
     @wraps(view_func)
     def wrapper(request, *args, **kwargs):
 
@@ -92,6 +97,9 @@ def administrador_requerido(view_func):
 def login_admin(request):
 
     error = None
+
+    if request.GET.get("pestana"):
+        error = "Por seguridad, inicia sesión de nuevo en esta pestaña."
 
     if request.method == "POST":
 
@@ -128,6 +136,7 @@ def login_admin(request):
                 request.session["admin_id"] = usuario.id_usuario
                 request.session["admin_correo"] = usuario.correo
                 request.session["admin_rol"] = usuario.rol
+                request.session["marcar_pestana"] = True
 
                 return redirect("panel_dashboard")
 
@@ -172,9 +181,17 @@ def sso_desde_php(request):
     if expira < time.time():
         return redirect("panel_login")
 
-    # Un solo uso por sesión de navegador
-    if request.session.get("sso_nonce") == nonce:
+    # Recarga del mismo enlace dentro de una sesión aún activa
+    if (
+        request.session.get("admin_autenticado")
+        and request.session.get("sso_nonce") == nonce
+    ):
         return redirect("panel_dashboard")
+
+    # Token de un solo uso: si alguien copia la URL del SSO y la vuelve a
+    # abrir (por ejemplo tras cerrar sesión) ya no sirve.
+    if not cache.add(f"sso_nonce:{nonce}", True, timeout=300):
+        return redirect("panel_login")
 
     usuario = Usuario.objects.filter(id_usuario=id_usuario).first()
 
@@ -191,6 +208,7 @@ def sso_desde_php(request):
     request.session["admin_correo"] = usuario.correo
     request.session["admin_rol"] = usuario.rol
     request.session["sso_nonce"] = nonce
+    request.session["marcar_pestana"] = True
 
     return redirect("panel_dashboard")
 
