@@ -33,6 +33,12 @@ SWAPY_SSO_SECRET = '1a74b2fc84adbcc74132df05b11dfa1dea4d5c52ab55f5be'
 # Sitio PHP (debe coincidir con baseURL en swapy_mvc_NC/app/Config/App.php)
 SWAPY_PHP_URL = 'http://localhost/swapy/swapy/swapy_mvc_NC/public/index.php/'
 
+# Sesión del panel: se borra al cerrar el navegador y caduca tras 30 min sin actividad
+SESSION_EXPIRE_AT_BROWSER_CLOSE = True
+SESSION_COOKIE_AGE = 30 * 60
+SESSION_SAVE_EVERY_REQUEST = True
+SESSION_COOKIE_HTTPONLY = True
+
 
 # Application definition
 

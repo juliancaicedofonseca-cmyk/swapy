@@ -8,6 +8,20 @@
 
     <title>{% block titulo %}Panel administrativo | Swapy{% endblock %}</title>
 
+    <script>
+        // Sesión ligada a la pestaña: solo la pestaña donde se inició sesión
+        // puede ver el panel. Si la URL se pega en otra pestaña/ventana,
+        // se pide iniciar sesión de nuevo.
+        (function () {
+            var clave = "swapy_admin_pestana";
+            {% if marcar_pestana %}sessionStorage.setItem(clave, "1");{% endif %}
+            if (sessionStorage.getItem(clave) !== "1") {
+                document.documentElement.style.visibility = "hidden";
+                window.location.replace("{% url 'panel_login' %}?pestana=1");
+            }
+        })();
+    </script>
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
@@ -117,7 +131,7 @@
             </a>
             {% endif %}
 
-            <form method="POST" action="{% url 'panel_logout' %}">
+            <form method="POST" action="{% url 'panel_logout' %}" onsubmit="sessionStorage.removeItem('swapy_admin_pestana');">
                 {% csrf_token %}
 
                 <button type="submit" class="sidebar-btn sidebar-btn-logout">
